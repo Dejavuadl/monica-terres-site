@@ -499,6 +499,12 @@ body.lb-lock { overflow: hidden; }
   /* Celular: la portada deja asomar el buscador y el buscador es un solo bloque compacto:
      zona a todo lo ancho, tipo y presupuesto lado a lado, y el botón abajo. */
   .hero-full { height: clamp(540px, 84svh, 760px); }
+  @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.06); } }
+  .hero-full::before {
+    background:
+      linear-gradient(to top, rgba(20, 19, 19, .94) 0%, rgba(20, 19, 19, .72) 30%, rgba(20, 19, 19, .32) 52%, rgba(20, 19, 19, 0) 70%),
+      linear-gradient(to bottom, rgba(20, 19, 19, .5) 0%, rgba(20, 19, 19, 0) 20%);
+  }
   .hero-copy { bottom: 118px; }
   .hero-copy .display { margin: 0 0 12px; font-size: clamp(38px, 10.6vw, 52px); }
   .hero-copy .lead { font-size: 14.5px; line-height: 1.55; max-width: 34ch; }
