@@ -188,7 +188,7 @@
 <script src="catalogo.js"></script>
 <script src="portadas.js"></script>
 <script src="https://atrio-nine.vercel.app/api/publico/ajustes"></script>
-<script src="assets/ajustes.js?v=9"></script>
+<script src="assets/ajustes.js?v=10"></script>
 <script src="assets/vendor/qrcode.js"></script>
 <script>
 (function () {
@@ -197,6 +197,7 @@
   var PHONE = '525543687983';
   var qs = new URLSearchParams(location.search);
   var id = qs.get('id');
+  if (qs.get('c') && window.MTA && MTA.idDe(qs.get('c'))) id = MTA.idDe(qs.get('c'));
   var C = window.CATALOGO || {};
   var p = C[id];
   var doc = document.getElementById('doc');
