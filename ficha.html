@@ -84,10 +84,8 @@
   .mosaic img:first-child { grid-row: span 2; }
   .mosaic.two { grid-template-columns: 1fr 1fr; grid-template-rows: 240px; }
   .mosaic.two img:first-child { grid-row: auto; }
-  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 830px; }
-  .gal.titled { height: 772px; }
-  .gal img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; background: var(--g2); }
-  .gal img.big { grid-column: span 2; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 146px; gap: 8px; }
+  .gal img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 8px; background: var(--g2); }
   .gal-count { font-size: 12px; font-weight: 500; color: var(--g5); letter-spacing: 0; margin-left: 8px; }
   .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
   .checks li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--g6); }
@@ -142,8 +140,8 @@
     .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 46vw 28vw; }
     .mosaic img:first-child { grid-column: span 2; grid-row: auto; }
     .mosaic img:nth-child(n+4) { display: none; }
-    .gal, .gal.titled { height: auto; grid-template-rows: none !important; }
-    .gal img { aspect-ratio: 4 / 3; height: auto; } .gal img.big { aspect-ratio: 16 / 10; }
+    .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+    .gal img { aspect-ratio: 4 / 3; height: auto; }
     .mosaic.two { grid-template-rows: 40vw; } .mosaic.two img:first-child { grid-column: auto; }
     .checks { grid-template-columns: 1fr; }
     .calc { grid-template-columns: 1fr; } .calc div + div { box-shadow: 0 -1px 0 var(--g2); }
@@ -290,26 +288,19 @@
     calc + contact +
     '</div>' + foot('__TOTAL__') + '</section>';
 
-  /* ---- galería: hasta 18 fotos en total, como las fichas de NocNok ---- */
-  var gal = photos.slice(4, 18), galSheets = [];
-  if (gal.length) {
-    var nS = Math.ceil(gal.length / 7), per = Math.ceil(gal.length / nS);
-    for (var k = 0; k < gal.length; k += per) galSheets.push(gal.slice(k, k + per));
-  }
+  /* ---- galería: cuadrícula de 3 columnas como las de NocNok, 15 fotos por hoja (hasta 30) ---- */
+  var mini = function (ph) { return enc(String(ph).replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.jpg')); };
+  var gal = photos.slice(4, 34), galSheets = [];
+  for (var k = 0; k < gal.length; k += 15) galSheets.push(gal.slice(k, k + 15));
+  var galHTML = galSheets.map(function (set, si) {
+    return '<section class="sheet"><div class="inner">' + head +
+      (si === 0 ? '<h2>Galería<span class="gal-count">' + Math.min(photos.length, 34) + ' fotos</span></h2>' : '') +
+      '<div class="gal">' + set.map(function (ph) {
+        return '<img src="' + mini(ph) + '" onerror="this.onerror=null;this.src=\'' + enc(ph) + '\'" alt="" loading="lazy">';
+      }).join('') + '</div></div>' + foot(3 + si) + '</section>';
+  }).join('');
   var unitsSheet = unitsHTML ? '<section class="sheet' + (units.length > 18 ? ' grow' : '') + '"><div class="inner">' + head + unitsHTML.replace('<div class="block">', '<div>') + '</div>' + foot(3 + galSheets.length) + '</section>' : '';
   TOTAL = 3 + galSheets.length + (unitsSheet ? 1 : 0);
-  var galHTML = galSheets.map(function (set, si) {
-    var rows = [], i = 0;
-    if (set.length % 2 === 1) { rows.push([set[0]]); i = 1; }
-    for (; i < set.length; i += 2) rows.push(set.slice(i, i + 2));
-    var tpl = rows.map(function (r) { return r.length === 1 ? 'minmax(0, 1.5fr)' : 'minmax(0, 1fr)'; }).join(' ');
-    var desde = 5 + galSheets.slice(0, si).reduce(function (a, b) { return a + b.length; }, 0);
-    return '<section class="sheet"><div class="inner">' + head +
-      (si === 0 ? '<h2>Galería<span class="gal-count">' + Math.min(photos.length, 18) + ' fotos</span></h2>' : '') +
-      '<div class="gal' + (si === 0 ? ' titled' : '') + '" style="grid-template-rows:' + tpl + '">' +
-      rows.map(function (r) { return r.map(function (ph) { return '<img' + (r.length === 1 ? ' class="big"' : '') + ' src="' + enc(ph) + '" alt="" loading="lazy">'; }).join(''); }).join('') +
-      '</div></div>' + foot(3 + si) + '</section>';
-  }).join('');
 
   doc.innerHTML = (cover + page2 + galHTML + unitsSheet + page3).replace(/__TOTAL__/g, TOTAL);
   /* si una hoja no cabe en carta, al imprimir se deja crecer en vez de cortar texto */
