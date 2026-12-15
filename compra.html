@@ -2,593 +2,344 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compra – Mónica Terrés Bienes Raíces</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --dark: #2B292A; --dark2: #515051; --mid: #403E3F;
-    --grey: #737273; --softgrey: #B5B5B5; --greyblue: #E6E6F2;
-    --white: #FFFFFF;
-    --radius: 4px; --radius-md: 8px; --radius-lg: 12px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Montserrat', sans-serif; background: #F4F4F4; color: var(--dark); min-height: 100vh; }
-
-  /* NAV */
-  nav { background: var(--dark); padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height:100px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--mid); }
-  .logo-area { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-  .logo-svg{height:135px;width:auto;object-fit:contain;}
-  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .logo-text .brand-name { font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: 0.08em; text-transform: uppercase; }
-  .logo-text .brand-sub { font-size: 9px; font-weight: 400; color: var(--softgrey); letter-spacing: 0.25em; text-transform: uppercase; }
-  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
-  .nav-links a { color: var(--softgrey); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--white); }
-  .nav-cta { background: var(--white); color: var(--dark) !important; padding: 8px 20px; border-radius: var(--radius); font-weight: 700 !important; }
-  .nav-cta:hover { background: var(--greyblue) !important; color: var(--dark) !important; }
-  .nav-fav { display: flex; align-items: center; gap: 3px; }
-  .fav-count { font-size: 10px; font-weight: 800; background: var(--white); color: var(--dark); border-radius: 100px; padding: 1px 5px; display: none; }
-
-  /* PAGE HEADER */
-  .page-header { background: var(--dark); padding: 40px 48px; border-bottom: 1px solid var(--mid); }
-  .page-header-inner { max-width: 1200px; margin: 0 auto; }
-  .page-header-label { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--softgrey); margin-bottom: 8px; }
-  .page-header h1 { font-size: 36px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin-bottom: 12px; }
-  .page-header p { font-size: 13px; color: var(--grey); max-width: 480px; line-height: 1.7; }
-
-  /* SEARCH BAR */
-  .search-bar { background: var(--white); border-radius: var(--radius-md); padding: 8px; display: flex; align-items: center; max-width: 820px; box-shadow: 0 4px 24px rgba(0,0,0,0.25); margin-top: 28px; }
-  .search-field { display: flex; flex-direction: column; padding: 10px 20px; flex: 1; border-right: 1px solid #E8E8E8; cursor: pointer; }
-  .search-field:last-of-type { border-right: none; }
-  .search-field label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); margin-bottom: 4px; }
-  .search-field select, .search-field input { border: none; outline: none; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; color: var(--grey); background: transparent; cursor: pointer; width: 100%; -webkit-appearance: none; }
-  .search-btn { background: var(--dark); color: var(--white); border: none; border-radius: var(--radius); padding: 14px 24px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background 0.2s; display: flex; align-items: center; gap: 8px; }
-  .search-btn:hover { background: var(--mid); }
-
-  /* STATS BAR */
-  .stats-bar { background: var(--dark2); padding: 0 48px; }
-  .stats-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; }
-  .stat-item { padding: 18px 36px 18px 0; margin-right: 36px; border-right: 1px solid rgba(255,255,255,0.1); display: flex; align-items: baseline; gap: 8px; }
-  .stat-item:last-child { border-right: none; }
-  .stat-num { font-size: 22px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; }
-  .stat-num a { color: var(--white); text-decoration: none; }
-  .stat-num a:hover { text-decoration: underline; }
-  .stat-label { font-size: 11px; font-weight: 500; color: var(--softgrey); text-transform: uppercase; letter-spacing: 0.1em; }
-
-  /* MAIN */
-  .main { max-width: 1200px; margin: 0 auto; padding: 40px 48px; }
-  .content-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-  .results-count { font-size: 13px; font-weight: 500; color: var(--grey); }
-  .results-count strong { color: var(--dark); font-weight: 700; }
-  .view-controls { display: flex; align-items: center; gap: 12px; }
-  .sort-select { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--dark); border: 1px solid #D8D8D8; border-radius: var(--radius); padding: 8px 14px; background: var(--white); cursor: pointer; outline: none; letter-spacing: 0.05em; }
-  .content-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
-
-  /* FILTERS */
-  .filters { background: var(--white); border-radius: var(--radius-lg); border: 1px solid #E8E8E8; overflow: hidden; position: sticky; top: 88px; }
-  .filter-header { background: var(--dark); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
-  .filter-header h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); }
-  .filter-clear { font-size: 10px; font-weight: 500; color: var(--softgrey); cursor: pointer; text-decoration: underline; letter-spacing: 0.08em; }
-  .filter-section { padding: 20px; border-bottom: 1px solid #F0F0F0; }
-  .filter-section:last-child { border-bottom: none; }
-  .filter-section h4 { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dark2); margin-bottom: 14px; }
-  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; padding: 6px 12px; border: 1px solid #E0E0E0; border-radius: 100px; background: var(--white); color: var(--dark2); cursor: pointer; transition: all 0.15s; letter-spacing: 0.05em; }
-  .chip:hover { border-color: var(--dark); color: var(--dark); }
-  .chip.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
-  .price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .price-input { width: 100%; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; color: var(--dark); border: 1px solid #E0E0E0; border-radius: var(--radius); padding: 8px 10px; outline: none; transition: border-color 0.2s; }
-  .price-input:focus { border-color: var(--dark); }
-  .price-input::placeholder { color: var(--softgrey); }
-  .range-slider { width: 100%; margin-top: 12px; accent-color: var(--dark); }
-
-  /* PROPERTY GRID */
-  .prop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-
-  /* PROPERTY CARD */
-  .prop-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid #E8E8E8; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
-  .prop-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.10); }
-  .card-img { position: relative; height: 200px; overflow: hidden; background: #D8D8D8; }
-  .card-img-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); display: flex; align-items: center; justify-content: center; }
-  .card-img-placeholder svg { opacity: 0.3; }
-  .card-badge { position: absolute; top: 12px; left: 12px; font-size: 9px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
-  .badge-venta { background: var(--dark); color: var(--white); }
-  .badge-nuevo { background: #1a1a1a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-  .card-fav { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 14px; transition: background 0.2s; }
-  .card-fav:hover { background: var(--white); }
-  .card-fav.active { color: #c0392b; }
-  .card-body { padding: 16px 18px 18px; }
-  .card-price { font-size: 20px; font-weight: 800; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 4px; }
-  .card-title { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; line-height: 1.3; }
-  .card-location { font-size: 12px; font-weight: 400; color: var(--grey); display: flex; align-items: center; gap: 4px; margin-bottom: 14px; }
-  .card-divider { height: 1px; background: #F0F0F0; margin-bottom: 12px; }
-  .card-specs { display: flex; gap: 0; justify-content: space-between; }
-  .spec { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .spec-val { font-size: 13px; font-weight: 700; color: var(--dark); }
-  .spec-lbl { font-size: 10px; font-weight: 500; color: var(--softgrey); text-transform: uppercase; letter-spacing: 0.08em; }
-  .spec-icon { font-size: 15px; margin-bottom: 1px; }
-  .card-tags { margin-bottom: 10px; }
-  .card-tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; background: var(--greyblue); color: var(--dark2); margin-right: 4px; }
-
-  /* EMPTY STATE */
-  .empty-state { grid-column: 1/-1; text-align: center; padding: 60px 20px; }
-  .empty-state h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
-  .empty-state p { font-size: 13px; color: var(--grey); }
-
-  /* PAGINATION */
-  .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 48px; }
-  .page-btn { width: 36px; height: 36px; border: 1px solid #E0E0E0; border-radius: var(--radius); background: var(--white); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--dark2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
-  .page-btn:hover:not(:disabled) { border-color: var(--dark); color: var(--dark); }
-  .page-btn.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
-  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-  /* FOOTER */
-  footer { background: var(--dark); margin-top: 80px; padding: 56px 48px 32px; }
-  .footer-inner { max-width: 1200px; margin: 0 auto; }
-  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
-  .footer-brand .brand-name { font-size: 16px; font-weight: 800; color: var(--white); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
-  .footer-brand .brand-sub { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); margin-bottom: 16px; }
-  .footer-brand p { font-size: 12px; font-weight: 400; color: var(--grey); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-col a { font-size: 12px; font-weight: 400; color: var(--grey); text-decoration: none; transition: color 0.2s; }
-  .footer-col a:hover { color: var(--white); }
-  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
-  .footer-bottom p { font-size: 11px; color: var(--grey); letter-spacing: 0.05em; }
-  .social-links { display: flex; gap: 12px; }
-  .social-btn { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--grey); font-size: 13px; text-decoration: none; transition: all 0.2s; }
-  .social-btn:hover { border-color: var(--white); color: var(--white); }</style>
-<link rel="stylesheet" href="mobile.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title id="pageTitle">Propiedades en venta en la CDMX · Mónica Terrés Bienes Raíces</title>
+<meta name="description" content="Casas, departamentos, terrenos y desarrollos en venta en la Ciudad de México, seleccionados y verificados por Mónica Terrés. Filtra por zona, tipo y presupuesto.">
+<meta name="theme-color" content="#191716">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mónica Terrés Bienes Raíces">
+<meta property="og:title" content="Propiedades en venta en la CDMX · Mónica Terrés Bienes Raíces">
+<meta property="og:description" content="Casas, departamentos, terrenos y desarrollos en venta en la Ciudad de México, seleccionados y verificados por Mónica Terrés. Filtra por zona, tipo y presupuesto.">
+<meta property="og:image" content="https://monicaterresbienesraices.com/assets/img/alberca.jpg">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/pages.css?v=7">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-<nav>
-  <a class="logo-area" href="monicaterresweb.html">
-    <img class="logo-svg" src="logo vertical MTBR.png" alt="Mónica Terrés Bienes Raíces">
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="monicaterresweb.html">Inicio</a></li>
-    <li><a href="compra.html" class="active">Compra</a></li>
-    <li><a href="vende.html">Vende</a></li>
-    <li><a href="nosotros.html">Nosotros</a></li>
-    <li><a href="contacto.html">Contacto</a></li>
-    <li><a href="favoritos.html" class="nav-fav" id="navFavBtn">♡ <span class="fav-count" id="favCount"></span></a></li>
-    <li><a href="tel:+525543687983" class="nav-cta">Llámanos</a></li>
-  </ul>
-</nav>
-
-<div class="page-header">
-  <div class="page-header-inner">
-    <p class="page-header-label">Ciudad de México · Propiedades en Venta</p>
-    <h1>Compra tu propiedad ideal</h1>
-    <p>Explora nuestra selección de casas y departamentos en las mejores zonas de CDMX.</p>
-    <div class="search-bar">
-      <div class="search-field">
-        <label>Tipo de inmueble</label>
-        <select id="searchTipo">
-          <option value="todos">Todos</option>
-          <option value="casa">Casa</option>
-          <option value="depto">Departamento</option>
-          <option value="comercial">Local comercial</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label>Colonia / Delegación</label>
-        <select id="searchZona">
-          <option value="">Todas las colonias</option>
-          <option value="Acacias">Acacias</option>
-          <option value="Actipan">Actipan</option>
-          <option value="Álamos">Álamos</option>
-          <option value="Asturias">Asturias</option>
-          <option value="Buenos Aires">Buenos Aires</option>
-          <option value="Ciudad de los Deportes">Ciudad de los Deportes</option>
-          <option value="Colonia del Carmen">Colonia del Carmen</option>
-          <option value="Crédito Constructor">Crédito Constructor</option>
-          <option value="Del Valle Centro">Del Valle Centro</option>
-          <option value="Del Valle Norte">Del Valle Norte</option>
-          <option value="Del Valle Sur">Del Valle Sur</option>
-          <option value="Educación">Educación</option>
-          <option value="General Anaya">General Anaya</option>
-          <option value="Independencia">Independencia</option>
-          <option value="Insurgentes Mixcoac">Insurgentes Mixcoac</option>
-          <option value="Letrán Valle">Letrán Valle</option>
-          <option value="Miravalle">Miravalle</option>
-          <option value="Mixcoac">Mixcoac</option>
-          <option value="Moderna">Moderna</option>
-          <option value="Nápoles">Nápoles</option>
-          <option value="Narvarte Oriente">Narvarte Oriente</option>
-          <option value="Narvarte Poniente">Narvarte Poniente</option>
-          <option value="Nativitas">Nativitas</option>
-          <option value="Niños Héroes">Niños Héroes</option>
-          <option value="Nonoalco">Nonoalco</option>
-          <option value="Obrero Mundial">Obrero Mundial</option>
-          <option value="Piedad Narvarte">Piedad Narvarte</option>
-          <option value="Portales Norte">Portales Norte</option>
-          <option value="Portales Oriente">Portales Oriente</option>
-          <option value="Portales Sur">Portales Sur</option>
-          <option value="Postal">Postal</option>
-          <option value="San Pedro de los Pinos">San Pedro de los Pinos</option>
-          <option value="San Simón Ticumac">San Simón Ticumac</option>
-          <option value="Santa Cruz Atoyac">Santa Cruz Atoyac</option>
-          <option value="Santo Tomás">Santo Tomás</option>
-          <option value="Sinatel">Sinatel</option>
-          <option value="Toriello Guerra">Toriello Guerra</option>
-          <option value="Vértiz Narvarte">Vértiz Narvarte</option>
-          <option value="Xoco">Xoco</option>
-          <option value="Zacahuitzco">Zacahuitzco</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label>Rango de precio</label>
-        <select id="searchPrecio">
-          <option value="0">Cualquier precio</option>
-          <option value="2000000-3000000">$2,000,000 – $3,000,000</option>
-          <option value="3000000-4000000">$3,000,000 – $4,000,000</option>
-          <option value="4000000-5000000">$4,000,000 – $5,000,000</option>
-          <option value="5000000-6000000">$5,000,000 – $6,000,000</option>
-          <option value="6000000-7000000">$6,000,000 – $7,000,000</option>
-          <option value="7000000-8000000">$7,000,000 – $8,000,000</option>
-          <option value="8000000-10000000">$8,000,000 – $10,000,000</option>
-          <option value="10000000-100000000">Más de $10,000,000</option>
-        </select>
-      </div>
-      <button class="search-btn" id="searchBtn">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <circle cx="5.5" cy="5.5" r="4.5" stroke="white" stroke-width="1.5"/>
-          <path d="M9 9L13 13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        Buscar
-      </button>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="monicaterresweb.html" aria-label="Mónica Terrés Bienes Raíces, inicio">
+      <img src="assets/logo-marca-blanco.png" alt="Mónica Terrés Bienes Raíces" width="962" height="240">
+    </a>
+    <nav class="nav" aria-label="Principal">
+        <a class="nav-link" href="monicaterresweb.html">Inicio</a>
+        <a class="nav-link" href="compra.html" aria-current="page">Propiedades</a>
+        <a class="nav-link" href="vende.html">Vender</a>
+        <a class="nav-link" href="nosotros.html">Nosotros</a>
+        <a class="nav-link" href="contacto.html">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <a class="fav-link" href="favoritos.html" aria-label="Mis favoritos"><i data-icon="heart"></i><span class="fav-badge" aria-hidden="true"></span></a>
+      <a class="btn header-cta" data-wa-text="Hola Mónica, me gustaría agendar una visita.">Agendar visita</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileSheet"><span></span></button>
     </div>
+  </div></div>
+</header>
+<div class="mobile-sheet" id="mobileSheet">
+  <nav aria-label="Menú móvil">
+    <a href="monicaterresweb.html">Inicio<small>01</small></a>
+    <a href="compra.html" aria-current="page">Propiedades<small>02</small></a>
+    <a href="vende.html">Vender<small>03</small></a>
+    <a href="nosotros.html">Nosotros<small>04</small></a>
+    <a href="contacto.html">Contacto<small>05</small></a>
+    <a href="favoritos.html">Favoritos<small>06</small></a>
+  </nav>
+  <div class="sheet-foot">
+    <a class="btn btn-wa btn-block" data-wa-text="Hola Mónica, vi tu página y me gustaría más información."><i data-wa></i> Escribir por WhatsApp</a>
+    <a class="btn btn-ghost-light btn-block" href="tel:+525543687983"><i data-icon="phone"></i> 55 4368 7983</a>
+    <p>Ciudad de México · monicaterresbr@gmail.com</p>
   </div>
 </div>
-
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Propiedades disponibles</span></div>
-    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Colonias</span></div>
-    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Servicio personalizado</span></div>
-    <div class="stat-item"><span class="stat-num"><a href="tel:+525543687983">+52 55 4368 7983</a></span><span class="stat-label">Contacto directo</span></div>
+<main id="main">
+<section class="page-top catalog-top">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Compra</p>
+    <h1 class="display split">Propiedades <em>en venta</em></h1>
+    <p class="lead" data-reveal style="--i:2"><b id="topCount">Todas</b> las opciones que hoy acompaña Mónica en la Ciudad de México y el área metropolitana. Cada una, visitada y verificada.</p>
   </div>
-</div>
+</section>
 
-<main class="main">
-  <div class="content-header">
-    <p class="results-count">Mostrando <strong id="countLabel">18 propiedades</strong> en Ciudad de México</p>
-    <div class="view-controls">
-      <select class="sort-select" id="sortSelect">
-        <option value="recent">Más recientes</option>
-        <option value="price-asc">Precio: menor a mayor</option>
-        <option value="price-desc">Precio: mayor a menor</option>
-        <option value="area">Mayor superficie</option>
-      </select>
-    </div>
+<div class="filterbar" id="filterbar">
+  <div class="wrap">
+    <label class="fb-search">
+      <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar</span>
+      <i data-icon="search"></i>
+      <input class="input" id="q" type="search" placeholder="Busca por colonia, desarrollo o característica">
+    </label>
+    <select class="select" id="zona" aria-label="Zona"><option value="">Todas las zonas</option></select>
+    <select class="select" id="tipo" aria-label="Tipo de inmueble">
+      <option value="">Cualquier tipo</option>
+      <option value="depto">Departamento</option>
+      <option value="casa">Casa</option>
+      <option value="terreno">Terreno</option>
+      <option value="comercial">Oficina</option>
+    </select>
+    <select class="select" id="precio" aria-label="Presupuesto">
+      <option value="">Cualquier precio</option>
+      <option value="0-4500000">Hasta $4.5 M</option>
+      <option value="4500000-8000000">$4.5 M – $8 M</option>
+      <option value="8000000-15000000">$8 M – $15 M</option>
+      <option value="15000000-">Más de $15 M</option>
+    </select>
+    <button class="fb-more" id="moreBtn" type="button" aria-expanded="false" aria-controls="morePanel"><i data-icon="filter"></i> Filtros <span class="dot" id="moreDot"></span></button>
   </div>
-
-  <div class="content-layout">
-    <aside class="filters">
-      <div class="filter-header">
-        <h3>Filtros</h3>
-        <span class="filter-clear" id="clearFilters">Limpiar todo</span>
-      </div>
-      <div class="filter-section">
-        <h4>Tipo de inmueble</h4>
-        <div class="filter-chips" data-filter="type" data-multi="false">
-          <button class="chip active" data-value="todos">Todos</button>
-          <button class="chip" data-value="casa">Casa</button>
-          <button class="chip" data-value="depto">Depto.</button>
-          <button class="chip" data-value="comercial">Comercial</button>
-        </div>
-      </div>
-      <div class="filter-section">
-        <h4>Rango de precio</h4>
-        <div class="price-inputs">
-          <input class="price-input" id="minPrice" type="text" placeholder="Mín.">
-          <input class="price-input" id="maxPrice" type="text" placeholder="Máx.">
-        </div>
-        <input type="range" class="range-slider" id="rangeSlider" min="0" max="50000000" step="500000" value="50000000">
-      </div>
-      <div class="filter-section">
-        <h4>Recámaras</h4>
-        <div class="filter-chips" data-filter="beds" data-multi="false">
-          <button class="chip" data-value="1">1</button>
-          <button class="chip" data-value="2">2</button>
-          <button class="chip" data-value="3">3</button>
-          <button class="chip" data-value="4">4+</button>
-        </div>
-      </div>
-      <div class="filter-section">
-        <h4>Baños</h4>
-        <div class="filter-chips" data-filter="baths" data-multi="false">
-          <button class="chip" data-value="1">1</button>
-          <button class="chip" data-value="2">2</button>
-          <button class="chip" data-value="3">3+</button>
-        </div>
-      </div>
-      <div class="filter-section">
-        <h4>Estacionamiento</h4>
-        <div class="filter-chips" data-filter="parking" data-multi="false">
-          <button class="chip" data-value="1">1</button>
-          <button class="chip" data-value="2">2</button>
-          <button class="chip" data-value="3">3+</button>
-        </div>
-      </div>
-      <div class="filter-section">
-        <h4>Zonas</h4>
-        <div class="filter-chips" data-filter="zones" data-multi="true">
-          <button class="chip" data-value="portales-oriente">Portales Oriente</button>
-          <button class="chip" data-value="portales-norte">Portales Norte</button>
-          <button class="chip" data-value="portales-sur">Portales Sur</button>
-          <button class="chip" data-value="piedad-narvarte">Piedad Narvarte</button>
-          <button class="chip" data-value="narvarte-oriente">Narvarte Oriente</button>
-          <button class="chip" data-value="del-valle-sur">Del Valle Sur</button>
-        </div>
-      </div>
-    </aside>
-
+  <div class="fb-panel" id="morePanel">
     <div>
-      <div class="prop-grid" id="propGrid">
-        </div>
-        </div>
-        </div>
-        </div>
-
-        <!-- The Park $4,000,000 – NN-XQ1000155 Narvarte Oriente -->
-        <div class="prop-card" data-id="13" data-type="depto" data-zone="narvarte-oriente" data-price="4000000" data-beds="2" data-baths="2" data-parking="1" data-area="67" data-index="13">
-          <div class="card-img">
-            <img src="fotos/the-park/fachada the park.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <span class="card-badge badge-venta">Venta</span>
-            <button class="card-fav" onclick="toggleFav(this,13)">♡</button>
-          </div>
-          <div class="card-body">
-            <div class="card-price">$4,000,000</div>
-            <div class="card-title">Departamento con amenidades en Narvarte Oriente</div>
-            <div class="card-location"><svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 0C2.24 0 0 2.24 0 5C0 8.75 5 12 5 12C5 12 10 8.75 10 5C10 2.24 7.76 0 5 0ZM5 6.5C4.17 6.5 3.5 5.83 3.5 5C3.5 4.17 4.17 3.5 5 3.5C5.83 3.5 6.5 4.17 6.5 5C6.5 5.83 5.83 6.5 5 6.5Z" fill="#737273"/></svg> Narvarte Oriente, Benito Juárez</div>
-            <div class="card-tags"><span class="card-tag">Depto.</span><span class="card-tag">Alberca</span><span class="card-tag">Gimnasio</span><span class="card-tag">Mascotas</span></div>
-            <div class="card-divider"></div>
-            <div class="card-specs">
-              <div class="spec"><span class="spec-icon">🛏</span><span class="spec-val">2</span><span class="spec-lbl">Rec.</span></div>
-              <div class="spec"><span class="spec-icon">🚿</span><span class="spec-val">2</span><span class="spec-lbl">Baños</span></div>
-              <div class="spec"><span class="spec-icon">🚗</span><span class="spec-val">1</span><span class="spec-lbl">Est.</span></div>
-              <div class="spec"><span class="spec-icon">📐</span><span class="spec-val">67m²</span><span class="spec-lbl">Const.</span></div>
-            </div>
+      <div class="wrap">
+        <div class="fb-group">
+          <span class="flabel">Recámaras</span>
+          <div class="chips" data-group="rec">
+            <button class="chip" type="button" data-v="1" aria-pressed="false">1+</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">2+</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">3+</button>
+            <button class="chip" type="button" data-v="4" aria-pressed="false">4+</button>
           </div>
         </div>
+        <div class="fb-group">
+          <span class="flabel">Entrega</span>
+          <div class="chips" data-group="entrega">
+            <button class="chip" type="button" data-v="inmediata" aria-pressed="false">Inmediata</button>
+            <button class="chip" type="button" data-v="preventa" aria-pressed="false">Preventa</button>
+          </div>
         </div>
+        <div class="fb-group">
+          <span class="flabel">Tipo de oferta</span>
+          <div class="chips" data-group="oferta">
+            <button class="chip" type="button" data-v="propia" aria-pressed="false">Exclusivas de Mónica</button>
+            <button class="chip" type="button" data-v="desarrollo" aria-pressed="false">Desarrollos</button>
+          </div>
         </div>
+        <div class="fb-group" style="justify-self:end">
+          <span class="flabel">Ordenar</span>
+          <select class="select" id="orden" style="height:44px;border-radius:999px;min-width:200px">
+            <option value="">Recomendadas</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+            <option value="m2-desc">Mayor superficie</option>
+          </select>
         </div>
-        </div>
-        </div>
-        </div>
-
-
       </div>
-      <div class="pagination" id="pagination"></div>
     </div>
   </div>
-</main>
+</div>
 
-<footer>
-  <div class="footer-inner">
+<section class="wrap" aria-label="Resultados" style="padding-bottom:clamp(80px,10vw,140px)">
+  <div class="results-bar">
+    <p class="results-count" aria-live="polite"><b id="count">0</b> <span id="countLbl">propiedades</span></p>
+    <div class="active-pills" id="pills"></div>
+  </div>
+  <div class="prop-grid" id="grid"></div>
+  <div class="more-wrap" id="moreWrap" hidden>
+    <p id="moreTxt"></p>
+    <div class="progress"><span id="moreBar"></span></div>
+    <button class="btn btn-ghost" id="loadMore" type="button">Cargar más</button>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <div>
+        <p class="eyebrow on-dark" data-reveal>Hablemos</p>
+        <h2 class="title split" style="margin-top:18px">¿Buscas casa o quieres vender? <em>Empecemos hoy.</em></h2>
+      </div>
+      <div class="actions" data-reveal>
+        <a class="btn btn-wa" data-wa-text="Hola Mónica, vi tu página y me gustaría más información."><i data-wa></i> WhatsApp</a>
+        <a class="btn btn-ghost-light" href="tel:+525543687983"><i data-icon="phone"></i> Llamar</a>
+      </div>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand-name">Mónica Terrés</div>
-        <div class="brand-sub">— Bienes Raíces —</div>
+        <a class="brand" href="monicaterresweb.html" aria-label="Mónica Terrés Bienes Raíces, inicio"><img src="assets/logo-marca-blanco.png" alt="Mónica Terrés Bienes Raíces" width="962" height="240" loading="lazy"></a>
         <p>Especialistas en venta de propiedades residenciales en la Ciudad de México.</p>
       </div>
-      <div class="footer-col"><h4>Páginas</h4><ul><li><a href="monicaterresweb.html">Inicio</a></li><li><a href="compra.html">Compra</a></li><li><a href="vende.html">Vende</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-      <div class="footer-col"><h4>Zonas</h4><ul><li><a href="compra.html">Alcaldía Benito Juárez</a></li></ul></div>
-      <div class="footer-col"><h4>Contacto</h4><ul><li><a href="tel:+525543687983">+52 55 4368 7983</a></li><li><a href="mailto:monicaterresbr@gmail.com">monicaterresbr@gmail.com</a></li><li><a href="contacto.html">Formulario de contacto</a></li></ul></div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025 Mónica Terrés Bienes Raíces · Ciudad de México · Todos los derechos reservados · <a href="privacidad.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Aviso de privacidad</a></p>
-      <div class="social-links">
-        <a href="https://www.facebook.com/share/1FixHdbSAR/" class="social-btn" target="_blank" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        <a href="https://www.instagram.com/monicaterres_br" class="social-btn" target="_blank" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-        <a href="https://wa.me/525543687983" class="social-btn" target="_blank" title="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <div>
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="compra.html">Propiedades en venta</a></li>
+          <li><a href="vende.html">Vender mi propiedad</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="favoritos.html">Mis favoritos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Zonas</h4>
+        <ul>
+          <li><a href="compra.html?zona=benito-juarez">Benito Juárez</a></li>
+          <li><a href="compra.html?zona=coyoacan">Coyoacán</a></li>
+          <li><a href="compra.html?zona=miguel-hidalgo">Miguel Hidalgo</a></li>
+          <li><a href="compra.html">Todas las zonas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+525543687983">+52 55 4368 7983</a></li>
+          <li><a href="mailto:monicaterresbr@gmail.com">monicaterresbr@gmail.com</a></li>
+          <li><a href="contacto.html">Formulario de contacto</a></li>
+        </ul>
       </div>
     </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Mónica Terrés Bienes Raíces · Ciudad de México · <a href="privacidad.html">Aviso de privacidad</a></p>
+      <div class="socials">
+          <a href="https://www.facebook.com/share/1FixHdbSAR/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+          <a href="https://www.instagram.com/monicaterres_br" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/525543687983" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-wa></i></a>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Mónica Terrés</div>
   </div>
 </footer>
-
-
+<script src="catalogo.js"></script>
+<script src="assets/site.js?v=7"></script>
 <script>
-  const CARDS_PER_PAGE = 6;
-  let currentPage = 1;
-  let activeFilters = { type: 'todos', zones: [], beds: 0, baths: 0, parking: 0, minPrice: 0, maxPrice: 100000000 };
+(function () {
+  var ALL = MT.catalog();
+  var PAGE = 9;
+  var shown = PAGE;
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid');
+  var state = { q: '', zona: '', tipo: '', precio: '', rec: '', entrega: '', oferta: '', orden: '' };
 
-  // Load favorites from localStorage
-  let favIds = JSON.parse(localStorage.getItem('mtFavoritos') || '[]');
+  /* zonas desde el catálogo */
+  var zonas = {};
+  ALL.forEach(function (p) { if (p.zoneSlug) { zonas[p.zoneSlug] = zonas[p.zoneSlug] || { name: p.zone, n: 0 }; zonas[p.zoneSlug].n++; } });
+  Object.keys(zonas).sort(function (a, b) { return zonas[a].name.localeCompare(zonas[b].name, 'es'); }).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = zonas[k].name + ' (' + zonas[k].n + ')'; $('zona').appendChild(o);
+  });
+  $('topCount').textContent = ALL.length;
 
-  function saveFavs() {
-    localStorage.setItem('mtFavoritos', JSON.stringify(favIds));
-    const el = document.getElementById('favCount');
-    if (el) { el.textContent = favIds.length > 0 ? favIds.length : ''; el.style.display = favIds.length > 0 ? 'inline' : 'none'; }
-  }
+  /* leer la URL (los enlaces del inicio y del asistente llegan así) */
+  var params = new URLSearchParams(location.search);
+  Object.keys(state).forEach(function (k) { if (params.get(k)) state[k] = params.get(k); });
+  if (state.zona && !zonas[state.zona]) state.zona = '';
 
-  function toggleFav(btn, id) {
-    const idx = favIds.indexOf(id);
-    if (idx === -1) { favIds.push(id); btn.classList.add('active'); btn.textContent = '♥'; }
-    else { favIds.splice(idx, 1); btn.classList.remove('active'); btn.textContent = '♡'; }
-    saveFavs();
-  }
-
-  function initFavButtons() {
-    document.querySelectorAll('.prop-card').forEach(card => {
-      const id = parseInt(card.dataset.id);
-      const btn = card.querySelector('.card-fav');
-      if (favIds.includes(id)) { btn.classList.add('active'); btn.textContent = '♥'; }
-    });
-  }
-
-  function getAllCards() { return Array.from(document.querySelectorAll('.prop-card')); }
-
-  function getVisibleCards() {
-    return getAllCards().filter(c => {
-      const p = parseInt(c.dataset.price);
-      if (activeFilters.type !== 'todos' && c.dataset.type !== activeFilters.type) return false;
-      if (activeFilters.zones.length > 0 && !activeFilters.zones.includes(c.dataset.zone)) return false;
-      if (p < activeFilters.minPrice) return false;
-      if (activeFilters.maxPrice > 0 && p > activeFilters.maxPrice) return false;
-      if (activeFilters.beds > 0 && parseInt(c.dataset.beds) < activeFilters.beds) return false;
-      if (activeFilters.baths > 0 && parseFloat(c.dataset.baths) < activeFilters.baths) return false;
-      if (activeFilters.parking > 0 && parseInt(c.dataset.parking) < activeFilters.parking) return false;
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function filtered() {
+    var pr = state.precio.split('-'), lo = Number(pr[0]) || 0, hi = pr[1] ? Number(pr[1]) : Infinity;
+    var q = norm(state.q).trim();
+    var r = ALL.filter(function (p) {
+      if (state.zona && p.zoneSlug !== state.zona) return false;
+      if (state.tipo && p.type !== state.tipo) return false;
+      if (state.precio && !(p.price >= lo && p.price < hi)) return false;
+      if (state.rec && MT.num(p.beds) < Number(state.rec)) return false;
+      if (state.entrega === 'preventa' && !/preventa/i.test(p.delivery || p.badge)) return false;
+      if (state.entrega === 'inmediata' && /preventa/i.test(p.delivery || p.badge)) return false;
+      if (state.oferta && p.kind !== state.oferta) return false;
+      if (q) {
+        var hay = norm([p.title, p.subtitle, p.location, p.zone, p.address, (p.tags || []).join(' '), (p.amenities || []).map(function (a) { return a[1]; }).join(' ')].join(' '));
+        if (q.split(/\s+/).some(function (w) { return hay.indexOf(w) === -1; })) return false;
+      }
       return true;
     });
+    if (state.orden === 'precio-asc') r.sort(function (a, b) { return a.price - b.price; });
+    if (state.orden === 'precio-desc') r.sort(function (a, b) { return b.price - a.price; });
+    if (state.orden === 'm2-desc') r.sort(function (a, b) { return MT.num(b.area) - MT.num(a.area); });
+    return r;
   }
 
-  function render() {
-    const all = getAllCards();
-    const visible = getVisibleCards();
-    const total = Math.max(1, Math.ceil(visible.length / CARDS_PER_PAGE));
-    if (currentPage > total) currentPage = 1;
-    const start = (currentPage - 1) * CARDS_PER_PAGE;
-    all.forEach(c => c.style.display = 'none');
-    visible.slice(start, start + CARDS_PER_PAGE).forEach(c => c.style.display = '');
-    const grid = document.getElementById('propGrid');
-    const ex = grid.querySelector('.empty-state');
-    if (ex) ex.remove();
-    if (visible.length === 0) {
-      const d = document.createElement('div');
-      d.className = 'empty-state';
-      d.innerHTML = '<h3>Sin resultados</h3><p>Intenta con otros filtros o <a href="tel:+525543687983" style="color:var(--dark);font-weight:700">llámanos directamente</a>.</p>';
-      grid.appendChild(d);
-    }
-    document.getElementById('countLabel').textContent = `${visible.length} propiedades`;
-    renderPagination(total);
-  }
+  var LABEL = {
+    zona: function (v) { return zonas[v] ? zonas[v].name : v; },
+    tipo: function (v) { return { depto: 'Departamento', casa: 'Casa', terreno: 'Terreno', comercial: 'Oficina' }[v] || v; },
+    precio: function (v) { return $('precio').querySelector('option[value="' + v + '"]') ? $('precio').querySelector('option[value="' + v + '"]').textContent : v; },
+    rec: function (v) { return v + '+ recámaras'; },
+    entrega: function (v) { return v === 'preventa' ? 'Preventa' : 'Entrega inmediata'; },
+    oferta: function (v) { return v === 'propia' ? 'Exclusivas de Mónica' : 'Desarrollos'; },
+    q: function (v) { return '“' + v + '”'; }
+  };
 
-  function renderPagination(total) {
-    const el = document.getElementById('pagination');
-    if (total <= 1) { el.innerHTML = ''; return; }
-    let h = `<button class="page-btn" id="prevBtn" ${currentPage===1?'disabled':''}>‹</button>`;
-    for (let i = 1; i <= total; i++) h += `<button class="page-btn ${i===currentPage?'active':''}" data-page="${i}">${i}</button>`;
-    h += `<button class="page-btn" id="nextBtn" ${currentPage===total?'disabled':''}>›</button>`;
-    el.innerHTML = h;
-    el.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { currentPage = +b.dataset.page; render(); window.scrollTo({top:400,behavior:'smooth'}); }));
-    document.getElementById('prevBtn').addEventListener('click', () => { if(currentPage>1){currentPage--;render();window.scrollTo({top:400,behavior:'smooth'});} });
-    document.getElementById('nextBtn').addEventListener('click', () => { if(currentPage<total){currentPage++;render();window.scrollTo({top:400,behavior:'smooth'});} });
-  }
-
-  function sortCards(v) {
-    const grid = document.getElementById('propGrid');
-    const cards = getAllCards();
-    cards.sort((a,b) => {
-      if (v==='price-asc') return +a.dataset.price - +b.dataset.price;
-      if (v==='price-desc') return +b.dataset.price - +a.dataset.price;
-      if (v==='area') return +b.dataset.area - +a.dataset.area;
-      return +a.dataset.index - +b.dataset.index;
+  function syncControls() {
+    ['q', 'zona', 'tipo', 'precio', 'orden'].forEach(function (k) { if ($(k).value !== state[k]) $(k).value = state[k]; });
+    document.querySelectorAll('[data-group]').forEach(function (g) {
+      g.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', state[g.getAttribute('data-group')] === c.getAttribute('data-v')); });
     });
-    cards.forEach(c => grid.appendChild(c));
-    currentPage = 1; render();
+    var extra = ['rec', 'entrega', 'oferta', 'orden'].filter(function (k) { return state[k]; }).length;
+    $('moreDot').textContent = extra; $('moreDot').classList.toggle('show', extra > 0);
+  }
+  function syncURL() {
+    var q = new URLSearchParams();
+    Object.keys(state).forEach(function (k) { if (state[k]) q.set(k, state[k]); });
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
   }
 
-  function updateFilters() {
-    const t = document.querySelector('[data-filter="type"] .chip.active');
-    activeFilters.type = t ? t.dataset.value : 'todos';
-    activeFilters.zones = Array.from(document.querySelectorAll('[data-filter="zones"] .chip.active')).map(c=>c.dataset.value);
-    const b = document.querySelector('[data-filter="beds"] .chip.active');
-    activeFilters.beds = b ? +b.dataset.value : 0;
-    const ba = document.querySelector('[data-filter="baths"] .chip.active');
-    activeFilters.baths = ba ? +ba.dataset.value : 0;
-    const pk = document.querySelector('[data-filter="parking"] .chip.active');
-    activeFilters.parking = pk ? +pk.dataset.value : 0;
-    const mn = document.getElementById('minPrice').value.replace(/[^\d]/g,'');
-    const mx = document.getElementById('maxPrice').value.replace(/[^\d]/g,'');
-    activeFilters.minPrice = mn ? +mn : 0;
-    activeFilters.maxPrice = mx ? +mx : 100000000;
-    currentPage = 1; render();
-  }
-
-  document.querySelectorAll('.filter-chips').forEach(group => {
-    const multi = group.dataset.multi === 'true';
-    group.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (multi) { chip.classList.toggle('active'); }
-        else { group.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active'); }
-        updateFilters();
-      });
+  var first = true;
+  function render(keepPage) {
+    if (!keepPage) shown = PAGE;
+    var r = filtered();
+    $('count').textContent = r.length;
+    $('countLbl').textContent = r.length === 1 ? 'propiedad' : 'propiedades';
+    var pills = Object.keys(LABEL).filter(function (k) { return state[k]; }).map(function (k) {
+      return '<button class="pill" type="button" data-clear="' + k + '">' + MT.esc(LABEL[k](state[k])) + MT.icon('close') + '</button>';
     });
-  });
+    if (pills.length > 1) pills.push('<button class="pill pill-clear" type="button" data-clear="all">Limpiar todo</button>');
+    $('pills').innerHTML = pills.join('');
 
-  document.getElementById('minPrice').addEventListener('input', updateFilters);
-  document.getElementById('maxPrice').addEventListener('input', updateFilters);
-  document.getElementById('rangeSlider').addEventListener('input', e => {
-    const v = +e.target.value;
-    document.getElementById('maxPrice').value = v>=50000000 ? '' : '$'+v.toLocaleString('es-MX');
-    updateFilters();
-  });
-  document.getElementById('clearFilters').addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-    document.querySelector('[data-filter="type"] .chip[data-value="todos"]').classList.add('active');
-    document.getElementById('minPrice').value='';
-    document.getElementById('maxPrice').value='';
-    document.getElementById('rangeSlider').value=50000000;
-    activeFilters={type:'todos',zones:[],beds:0,baths:0,parking:0,minPrice:0,maxPrice:100000000};
-    currentPage=1; render();
-  });
-  document.getElementById('sortSelect').addEventListener('change', e => sortCards(e.target.value));
-  document.getElementById('searchBtn').addEventListener('click', () => {
-    const tipo = document.getElementById('searchTipo').value;
-    const precio = document.getElementById('searchPrecio').value;
-    if (tipo !== 'todos') {
-      document.querySelectorAll('[data-filter="type"] .chip').forEach(c=>c.classList.remove('active'));
-      const ch = document.querySelector(`[data-filter="type"] .chip[data-value="${tipo}"]`);
-      if (ch) ch.classList.add('active');
-    }
-    if (precio !== '0') {
-      const [pMin, pMax] = precio.split('-').map(Number);
-      document.getElementById('minPrice').value = '$'+pMin.toLocaleString('es-MX');
-      document.getElementById('maxPrice').value = pMax >= 100000000 ? '' : '$'+pMax.toLocaleString('es-MX');
-    }
-    updateFilters();
-    document.querySelector('.main').scrollIntoView({behavior:'smooth'});
-  });
-
-  // Navigate to property detail page on card click (skip fav button)
-  document.querySelectorAll('.prop-card').forEach(card => {
-    card.addEventListener('click', e => {
-      if (!e.target.closest('.card-fav')) {
-        window.location = 'propiedad.html?id=' + card.dataset.id;
+    var paint = function () {
+      if (!r.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+          '<svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58 60 26l38 32v38a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2z"/><path d="M50 98V74h20v24"/><circle cx="86" cy="36" r="11"/><path d="m94 44 10 10"/></svg>' +
+          '<h3>No encontramos opciones con esos filtros</h3>' +
+          '<p>Mónica tiene inventario que no está publicado. Cuéntale qué buscas y te manda opciones.</p>' +
+          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-wa" target="_blank" rel="noopener" href="' + MT.wa('Hola Mónica, busco ' + Object.keys(LABEL).filter(function (k) { return state[k]; }).map(function (k) { return LABEL[k](state[k]); }).join(', ') + '. ¿Tienes opciones?') + '">' + MT.waIcon + ' Pedir opciones</a>' +
+          '<button class="btn btn-ghost" type="button" data-clear="all">Quitar filtros</button></div></div>';
+      } else {
+        grid.innerHTML = r.slice(0, shown).map(function (p, i) { return MT.card(p, i); }).join('');
       }
-    });
-  });
+      MT.observe(grid);
+      grid.classList.remove('fading');
+      var more = r.length > shown;
+      $('moreWrap').hidden = !r.length;
+      $('loadMore').hidden = !more;
+      $('moreTxt').textContent = 'Viendo ' + Math.min(shown, r.length) + ' de ' + r.length;
+      $('moreBar').style.transform = 'scaleX(' + (Math.min(shown, r.length) / r.length) + ')';
+    };
+    if (first) { first = false; paint(); return; }
+    grid.classList.add('fading');
+    setTimeout(paint, 180);
+  }
 
-  // Init
-  (function(){
-    const el=document.getElementById('favCount');
-    if(el&&favIds.length>0){el.textContent=favIds.length;el.style.display='inline';}
-  })();
-  initFavButtons();
-  render();
-</script>
-<script>
-(function(){
-  var btn = document.getElementById('navToggle');
-  var menu = document.getElementById('navLinks');
-  if (!btn || !menu) return;
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    var isOpen = menu.classList.contains('open');
-    btn.classList.toggle('open', !isOpen);
-    menu.classList.toggle('open', !isOpen);
-  });
-  document.addEventListener('click', function(e){
-    if (!btn.contains(e.target) && !menu.contains(e.target)){
-      btn.classList.remove('open');
-      menu.classList.remove('open');
-    }
-  });
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      btn.classList.remove('open');
-      menu.classList.remove('open');
+  function set(k, v) { state[k] = v; syncControls(); syncURL(); render(); }
+  ['zona', 'tipo', 'precio', 'orden'].forEach(function (k) { $(k).addEventListener('change', function () { set(k, this.value); }); });
+  var qt;
+  $('q').addEventListener('input', function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { set('q', v.trim()); }, 220); });
+  document.querySelectorAll('[data-group]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (!c) return;
+      var k = g.getAttribute('data-group'), v = c.getAttribute('data-v');
+      set(k, state[k] === v ? '' : v);
     });
   });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-clear]'); if (!b) return;
+    var k = b.getAttribute('data-clear');
+    if (k === 'all') Object.keys(state).forEach(function (x) { state[x] = ''; }); else state[k] = '';
+    syncControls(); syncURL(); render();
+  });
+  $('loadMore').addEventListener('click', function () { shown += PAGE; render(true); });
+  $('moreBtn').addEventListener('click', function () {
+    var open = !$('morePanel').classList.contains('open');
+    $('morePanel').classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+  if (['rec', 'entrega', 'oferta', 'orden'].some(function (k) { return state[k]; })) { $('morePanel').classList.add('open'); $('moreBtn').setAttribute('aria-expanded', 'true'); }
+
+  /* al ocultarse el encabezado, la barra de filtros sube */
+  var hdr = document.querySelector('.site-header');
+  new MutationObserver(function () { document.body.classList.toggle('header-hidden', hdr.classList.contains('is-hidden')); }).observe(hdr, { attributes: true, attributeFilter: ['class'] });
+
+  syncControls();
+  render();
 })();
 </script>
-<script src="chatbot.js"></script>
+<script src="chatbot.js?v=7" defer></script>
 </body>
 </html>
