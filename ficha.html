@@ -36,15 +36,16 @@
   @media (hover: hover) and (pointer: fine) { .tb:hover { background: rgba(255,255,255,.14); } .tb.main:hover { background: #fff; } }
   @media (max-width: 640px) { .tools .back span, .tb .t-share { display: none; } .tb { padding: 0 14px; } }
 
-  .doc { display: grid; justify-items: center; gap: 28px; padding: 32px 16px 80px; }
-  .sheet { position: relative; width: 100%; max-width: 816px; min-height: 1056px; background: #fff; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); border-radius: 6px; display: flex; flex-direction: column; animation: up .6s var(--ease) both; }
+  .doc { display: grid; justify-items: center; gap: 28px; padding: 32px 16px 80px; container-type: inline-size; }
+  /* hoja carta: 816 × 1056 px = 8.5 × 11 in */
+  .sheet { position: relative; width: 100%; max-width: 816px; height: 1056px; background: #fff; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); border-radius: 6px; display: flex; flex-direction: column; animation: up .6s var(--ease) both; }
   .sheet:nth-child(2) { animation-delay: .08s; } .sheet:nth-child(3) { animation-delay: .16s; } .sheet:nth-child(n+4) { animation-delay: .24s; }
   @keyframes up { from { opacity: 0; transform: translateY(14px); } }
   @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 
   /* --------- portada --------- */
   .cover { background: var(--g8); color: #fff; }
-  .cover-photo { position: relative; height: 600px; flex: none; }
+  .cover-photo { position: relative; height: var(--ch, 600px); flex: none; }
   .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
   .cover-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(22,21,21,.55) 0%, rgba(22,21,21,0) 26%, rgba(31,29,30,0) 62%, var(--g8) 100%); }
   .cover-top { position: absolute; z-index: 2; inset: 40px var(--pad) auto; display: flex; justify-content: space-between; align-items: center; }
@@ -71,7 +72,12 @@
   .for .r { text-align: right; }
 
   /* --------- páginas interiores --------- */
-  .inner { padding: 40px var(--pad) 0; }
+  .inner { padding: 40px var(--pad) 0; flex: none; }
+  .head + * { margin-top: 0 !important; }
+  .cover.tight h1 { font-size: 31px; } .cover.tight .sub { font-size: 14.5px; } .cover.tight .specs { margin-top: 18px; } .cover.tight .for { padding-top: 18px; }
+  /* hoja de medición: fuera de la vista, mismo ancho que el papel */
+  .doc.measure { position: absolute; left: -10000px; top: 0; width: 816px; padding: 0; display: block; visibility: hidden; pointer-events: none; }
+  .measure .sheet { animation: none; }
   .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--g2); margin-bottom: 30px; }
   .head img { height: 30px; width: auto; }
   .head span { font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--g5); max-width: 60%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -97,6 +103,8 @@
   td { padding: 11px 10px; border-bottom: 1px solid var(--g2); color: var(--g6); }
   td:first-child, th:first-child { padding-left: 0; }
   td.p { font-weight: 600; color: var(--g8); text-align: right; } th.p { text-align: right; }
+  .closer { margin-top: 34px; height: var(--hh, 320px); border-radius: 14px; overflow: hidden; background: var(--g2); }
+  .closer img { width: 100%; height: 100%; object-fit: cover; }
   .note { font-size: 11px; color: var(--g5); margin-top: 10px; }
   .calc { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 14px; background: var(--g1); box-shadow: inset 0 0 0 1px var(--g2); }
   .calc div { padding: 18px 20px; }
@@ -120,11 +128,13 @@
   .empty { color: #fff; text-align: center; padding: 120px 20px; }
   .empty a { text-decoration: underline; }
 
-  /* --------- celular: la ficha se acomoda a la pantalla --------- */
-  @media screen and (max-width: 760px) {
-    :root { --pad: 22px; }
-    .doc { padding: 16px 10px 60px; gap: 16px; }
-    .sheet { min-height: 0; border-radius: 14px; }
+  /* --------- pantallas angostas: la hoja crece con su contenido (nunca recorta) --------- */
+  @container (max-width: 815px) { .sheet { height: auto; min-height: 0; } }
+  @media screen and (max-width: 760px) { .doc { padding: 16px 10px 60px; gap: 16px; } }
+
+  /* --------- celular: la ficha se acomoda a la pantalla (se mide por el ancho de la ficha, no de la ventana) --------- */
+  @container (max-width: 760px) {
+    .sheet { --pad: 22px; border-radius: 14px; }
     .cover-photo { height: 62vw; min-height: 260px; }
     .cover-top { top: 20px; } .cover-top img { height: 34px; }
     .cover-body { margin-top: -40px; padding-bottom: 28px; }
@@ -144,6 +154,7 @@
     .gal img { aspect-ratio: 4 / 3; height: auto; }
     .mosaic.two { grid-template-rows: 40vw; } .mosaic.two img:first-child { grid-column: auto; }
     .checks { grid-template-columns: 1fr; }
+    .closer { height: auto; aspect-ratio: 16 / 10; }
     .calc { grid-template-columns: 1fr; } .calc div + div { box-shadow: 0 -1px 0 var(--g2); }
     .contact { grid-template-columns: 1fr; padding: 24px; } .qr { display: none; }
     .units-wrap { overflow-x: auto; } table { min-width: 460px; }
@@ -157,9 +168,8 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .tools { display: none; }
     .doc { display: block; padding: 0; }
-    .sheet { width: 8.5in; max-width: none; height: 11in; min-height: 0; border-radius: 0; box-shadow: none; animation: none; break-after: page; page-break-after: always; }
+    .sheet { width: 8.5in; max-width: none; height: 11in; min-height: 0; overflow: hidden; border-radius: 0; box-shadow: none; animation: none; break-inside: avoid; break-after: page; page-break-after: always; }
     .sheet:last-child { break-after: auto; page-break-after: auto; }
-    .sheet.grow { height: auto; min-height: 11in; }
   }
 </style>
 </head>
@@ -173,6 +183,7 @@
 <main class="doc" id="doc"></main>
 
 <script src="catalogo.js"></script>
+<script src="portadas.js"></script>
 <script src="assets/vendor/qrcode.js"></script>
 <script>
 (function () {
@@ -224,15 +235,17 @@
   specs = specs.slice(0, 5);
 
   var pricePlain = String(p.priceFormatted || money(p.price)).replace(/^Desde\s*/i, '');
-  var TOTAL = 3;
-  var foot = function (n) {
-    return '<div class="foot"><span><b>Mónica Terrés Bienes Raíces</b> · monicaterresbienesraices.com · WhatsApp 55 4368 7983</span><span>' + n + ' / __TOTAL__</span></div>';
-  };
+  var foot = '<div class="foot"><span><b>Mónica Terrés Bienes Raíces</b> · monicaterresbienesraices.com · WhatsApp 55 4368 7983</span><span class="pg num"></span></div>';
   var head = '<div class="head"><img src="assets/logo-marca-oscuro.png" alt="Mónica Terrés Bienes Raíces"><span>' + E(p.title) + '</span></div>';
+  var full = function (ph) { return enc(ph); };
+  var mini = function (ph) { return enc(String(ph).replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.jpg')); };
+  var img = function (ph, cls) {
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + mini(ph) + '" onerror="this.onerror=null;this.src=\'' + full(ph) + '\'" alt="" loading="lazy">';
+  };
 
-  /* ---- 1. portada ---- */
+  /* ---- portada (la foto de portada ya viene primero: portadas.js) ---- */
   var cover = '<section class="sheet cover">' +
-    '<div class="cover-photo"><img src="' + enc(photos[0]) + '" alt="' + E(p.title) + '" fetchpriority="high">' +
+    '<div class="cover-photo"><img src="' + full(photos[0]) + '" alt="' + E(p.title) + '" fetchpriority="high">' +
       '<div class="cover-top"><img src="assets/logo-marca-blanco.png" alt="Mónica Terrés Bienes Raíces"><span class="pill">Ficha técnica</span></div></div>' +
     '<div class="cover-body">' +
       '<span class="loc">' + E(p.location || p.zone || '') + '</span>' +
@@ -245,27 +258,17 @@
         '<div class="r">' + E(hoy) + '<b>Mónica Terrés</b></div></div>' +
     '</div></section>';
 
-  /* ---- 2. la propiedad ---- */
+  /* ---- contenido ---- */
+  var MAXF = 34;                       // portada + 3 del mosaico + 30 en galería
   var mos = photos.slice(1, 4);
-  var mosaic = mos.length >= 3 ? '<div class="mosaic">' + mos.map(function (ph) { return '<img src="' + enc(ph) + '" alt="" loading="lazy">'; }).join('') + '</div>'
-    : mos.length ? '<div class="mosaic two">' + mos.slice(0, 2).map(function (ph) { return '<img src="' + enc(ph) + '" alt="" loading="lazy">'; }).join('') + '</div>' : '';
+  var gal = photos.slice(4, MAXF);
+  /* la galería siempre en renglones completos de 3; la que sobra se usa como foto de cierre */
+  var sobra = gal.length > 3 ? gal.splice(gal.length - gal.length % 3) : [];
   var feats = (p.features || []).filter(Boolean);
-  var page2 = '<section class="sheet"><div class="inner">' + head +
-    '<h2>Sobre ' + (isDev ? 'el desarrollo' : 'la propiedad') + '</h2>' +
-    '<p class="desc">' + E(p.description || p.subtitle || '') + '</p>' +
-    mosaic +
-    (feats.length ? '<div class="block"><h2>Características</h2><ul class="checks">' + feats.map(function (f) { return '<li>' + E(f) + '</li>'; }).join('') + '</ul></div>' : '') +
-    '</div>' + foot('2') + '</section>';
-
-  /* ---- 3. amenidades, unidades, crédito y contacto ---- */
   var amen = (p.amenities || []).map(function (a) { return Array.isArray(a) ? a[1] : a; }).filter(Boolean);
   var units = (p.units || []).slice().sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
   var col = function (k) { return units.some(function (u) { return u[k] != null && u[k] !== ''; }); };
   var cols = [['depto', 'Unidad'], ['beds', 'Rec.'], ['baths', 'Baños'], ['m2', 'Superficie'], ['parking', 'Est.']].filter(function (c) { return col(c[0]); });
-  var unitsHTML = units.length ? '<div class="block"><h2>Unidades <em>disponibles</em></h2><div class="units-wrap"><table class="num"><thead><tr>' +
-    cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="p">Precio</th></tr></thead><tbody>' +
-    units.map(function (u) { return '<tr>' + cols.map(function (c) { var v = u[c[0]]; return '<td>' + (v == null || v === '' ? '—' : E(v) + (c[0] === 'm2' ? ' m²' : '')) + '</td>'; }).join('') + '<td class="p">' + money(u.price) + '</td></tr>'; }).join('') +
-    '</tbody></table></div><p class="note">Selección de unidades disponibles a la fecha de esta ficha. Precios y disponibilidad sujetos a cambio sin previo aviso.</p></div>' : '';
 
   var precio = Number(p.price) || 0, eng = precio * 0.2, cred = precio - eng, r = 0.105 / 12, n = 240;
   var pago = cred * r / (1 - Math.pow(1 + r, -n));
@@ -283,45 +286,142 @@
     '<a href="' + url + '">' + I.web + ' monicaterresbienesraices.com</a></div></div>' +
     '<div class="qr"><div class="code" id="qr"></div><small>Escanea para ver<br>todas las fotos</small></div></div>';
 
-  var page3 = '<section class="sheet"><div class="inner">' + head +
-    (amen.length ? '<h2>Amenidades</h2><div class="amen">' + amen.map(function (a) { return '<span>' + E(a) + '</span>'; }).join('') + '</div>' : '') +
-    calc + contact +
-    '</div>' + foot('__TOTAL__') + '</section>';
+  /* =====================================================================
+     Motor de páginas. Todo se mide en una hoja carta exacta (816 × 1056 px,
+     fuera de la vista) antes de mostrarse: si un bloque no cabe, pasa a la
+     hoja siguiente; las listas largas (descripción, galería, tabla,
+     amenidades) se parten donde haga falta. Así ninguna hoja se desborda,
+     ni en pantalla ni al guardar el PDF, sin importar el texto o las fotos.
+     ===================================================================== */
+  var H = 1056;
+  var meas = document.createElement('div');
+  meas.className = 'doc measure';
+  meas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(meas);
+  var node = function (html) { var t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild; };
+  var pages = [], cur = null;
 
-  /* ---- galería: cuadrícula de 3 columnas como las de NocNok, 15 fotos por hoja (hasta 30) ---- */
-  var mini = function (ph) { return enc(String(ph).replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.jpg')); };
-  var gal = photos.slice(4, 34), galSheets = [];
-  for (var k = 0; k < gal.length; k += 15) galSheets.push(gal.slice(k, k + 15));
-  var galHTML = galSheets.map(function (set, si) {
-    return '<section class="sheet"><div class="inner">' + head +
-      (si === 0 ? '<h2>Galería<span class="gal-count">' + Math.min(photos.length, 34) + ' fotos</span></h2>' : '') +
-      '<div class="gal">' + set.map(function (ph) {
-        return '<img src="' + mini(ph) + '" onerror="this.onerror=null;this.src=\'' + enc(ph) + '\'" alt="" loading="lazy">';
-      }).join('') + '</div></div>' + foot(3 + si) + '</section>';
-  }).join('');
-  var unitsSheet = unitsHTML ? '<section class="sheet' + (units.length > 18 ? ' grow' : '') + '"><div class="inner">' + head + unitsHTML.replace('<div class="block">', '<div>') + '</div>' + foot(3 + galSheets.length) + '</section>' : '';
-  TOTAL = 3 + galSheets.length + (unitsSheet ? 1 : 0);
-
-  doc.innerHTML = (cover + page2 + galHTML + unitsSheet + page3).replace(/__TOTAL__/g, TOTAL);
-  /* si una hoja no cabe en carta, al imprimir se deja crecer en vez de cortar texto */
-  function medir() {
-    if (window.innerWidth < 800) return;
-    document.querySelectorAll('.sheet').forEach(function (s) { s.classList.toggle('grow', s.scrollHeight > 1060); });
+  function newPage() {
+    var s = node('<section class="sheet"><div class="inner">' + head + '</div>' + foot + '</section>');
+    meas.appendChild(s);
+    cur = { s: s, inner: s.querySelector('.inner'), foot: s.querySelector('.foot'), n: 0 };
+    pages.push(s);
   }
-  window.addEventListener('load', medir);
-  window.addEventListener('beforeprint', medir);
+  function fits() { return cur.inner.offsetTop + cur.inner.offsetHeight + cur.foot.offsetHeight <= H - 4; }
+  /* bloque que no se parte: si no cabe, a la hoja siguiente */
+  function place(html) {
+    if (!html) return;
+    var el = node(html);
+    cur.inner.appendChild(el);
+    if (!fits() && cur.n) { el.remove(); newPage(); cur.inner.appendChild(el); }
+    cur.n++;
+  }
+  /* bloque que se parte por piezas: título + contenedor + piezas (fotos, renglones, frases…) */
+  function flow(title, wrap, sel, items) {
+    if (!items.length) return;
+    var box, tgt;
+    function open(withTitle) {
+      box = node('<div class="block">' + (withTitle ? title : '') + wrap + '</div>');
+      tgt = sel ? box.querySelector(sel) : box.lastElementChild;
+    }
+    open(true);
+    tgt.insertAdjacentHTML('beforeend', items[0]);
+    cur.inner.appendChild(box);
+    if (!fits() && cur.n) { box.remove(); newPage(); cur.inner.appendChild(box); }   // el título nunca se queda solo al pie
+    cur.n++;
+    for (var i = 1; i < items.length; i++) {
+      tgt.insertAdjacentHTML('beforeend', items[i]);
+      if (!fits()) {
+        tgt.removeChild(tgt.lastChild);
+        newPage(); open(false);
+        tgt.insertAdjacentHTML('beforeend', items[i]);
+        cur.inner.appendChild(box); cur.n++;
+      }
+    }
+  }
+  var sentences = function (txt) {
+    /* corta solo en punto + espacio (no parte decimales como 329.69 ni «m².») */
+    var t = String(txt || '').replace(/\s+/g, ' ').trim(), out = [], re = /[.!?]+["')\]]*\s+/g, m, from = 0;
+    while ((m = re.exec(t))) { out.push(t.slice(from, m.index + m[0].length).trim()); from = m.index + m[0].length; }
+    if (from < t.length) out.push(t.slice(from).trim());
+    return out.filter(Boolean).map(function (s) { return E(s) + ' '; });
+  };
 
-  /* QR a la página de la propiedad */
-  try {
-    var q = qrcode(0, 'M'); q.addData(url); q.make();
-    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'Código QR de la propiedad' });
-  } catch (e) { var el = document.getElementById('qr'); if (el) el.parentNode.style.display = 'none'; }
+  function render() {
+    /* portada: si el título o los datos son largos, la foto se achica en vez de empujar el texto fuera */
+    var cv = node(cover);
+    meas.appendChild(cv);
+    var hh = 600, cp = cv.querySelector('.cover-photo');
+    while (cv.scrollHeight > H + 1 && hh > 360) { hh -= 20; cp.style.setProperty('--ch', hh + 'px'); }
+    if (cv.scrollHeight > H + 1) cv.classList.add('tight');
+    /* y si sobra espacio (título corto), la foto crece para que no quede un hueco */
+    var fr = cv.querySelector('.for'), antes = fr.previousElementSibling;
+    var hueco = fr.getBoundingClientRect().top - antes.getBoundingClientRect().bottom - 30;
+    if (hh === 600 && hueco > 24) cp.style.setProperty('--ch', (600 + Math.min(hueco - 24, 140)) + 'px');
+
+    newPage();
+    flow('<h2>Sobre ' + (isDev ? 'el desarrollo' : 'la propiedad') + '</h2>', '<p class="desc"></p>', '.desc', sentences(p.description || p.subtitle || ''));
+    if (mos.length >= 3) place('<div class="mosaic">' + mos.map(function (ph) { return img(ph); }).join('') + '</div>');
+    else if (mos.length) place('<div class="mosaic two">' + mos.slice(0, 2).map(function (ph) { return img(ph); }).join('') + '</div>');
+    flow('<h2>Características</h2>', '<ul class="checks"></ul>', '.checks', feats.map(function (f) { return '<li>' + E(f) + '</li>'; }));
+    flow('<h2>Galería<span class="gal-count">' + Math.min(photos.length, MAXF) + ' fotos</span></h2>', '<div class="gal"></div>', '.gal', gal.map(function (ph) { return img(ph); }));
+    if (units.length) {
+      flow('<h2>Unidades <em>disponibles</em></h2>',
+        '<div class="units-wrap"><table class="num"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="p">Precio</th></tr></thead><tbody></tbody></table></div>',
+        'tbody',
+        units.map(function (u) { return '<tr>' + cols.map(function (c) { var v = u[c[0]]; return '<td>' + (v == null || v === '' ? '—' : E(v) + (c[0] === 'm2' ? ' m²' : '')) + '</td>'; }).join('') + '<td class="p">' + money(u.price) + '</td></tr>'; }));
+      place('<p class="note">Selección de unidades disponibles a la fecha de esta ficha. Precios y disponibilidad sujetos a cambio sin previo aviso.</p>');
+    }
+    flow('<h2>Amenidades</h2>', '<div class="amen"></div>', '.amen', amen.map(function (a) { return '<span>' + E(a) + '</span>'; }));
+    place(calc);
+    place(contact);
+
+    /* si a la última hoja le sobra mucho espacio, se llena con una foto grande en vez de dejar un hueco */
+    var extraUsada = null;
+    var libre = H - 4 - (cur.inner.offsetTop + cur.inner.offsetHeight + cur.foot.offsetHeight);
+    if (libre > 260) {
+      var extra = sobra.shift() || photos[MAXF] || photos[0];   // una que no se haya visto; si no hay, la de portada
+      var cl = node('<div class="closer" style="--hh:' + Math.min(560, libre - 34) + 'px">' + img(extra) + '</div>');
+      cur.inner.insertBefore(cl, cur.inner.querySelector('.contact'));
+      if (!fits()) cl.remove(); else extraUsada = extra;
+    }
+    /* el número de la galería cuenta las fotos distintas que trae la ficha */
+    var vistas = {};
+    [photos[0]].concat(mos.length >= 3 ? mos : mos.slice(0, 2), gal, extraUsada ? [extraUsada] : []).forEach(function (ph) { vistas[ph] = 1; });
+    var gc = meas.querySelector('.gal-count');
+    if (gc) gc.textContent = Object.keys(vistas).length + ' fotos';
+
+    /* numeración y paso a la vista */
+    var total = pages.length + 1;
+    pages.forEach(function (s, i) { s.querySelector('.pg').textContent = (i + 2) + ' / ' + total; });
+    doc.textContent = '';
+    while (meas.firstChild) doc.appendChild(meas.firstChild);
+    meas.remove();
+
+    /* QR a la página de la propiedad */
+    try {
+      var q = qrcode(0, 'M'); q.addData(url); q.make();
+      document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'Código QR de la propiedad' });
+    } catch (e) { var el = document.getElementById('qr'); if (el) el.parentNode.style.display = 'none'; }
+
+    /* las fotos de abajo se cargan solas al rato, para que el PDF (o Cmd+P) salga completo */
+    setTimeout(function () { Array.prototype.forEach.call(document.images, function (i) { i.loading = 'eager'; }); }, 1200);
+    document.documentElement.setAttribute('data-listo', '1');
+  }
+
+  /* medir con la tipografía real: se espera a Montserrat (máx. 3 s) */
+  var fuentes = document.fonts && document.fonts.load
+    ? Promise.all(['300', '400', '500', '600'].map(function (w) { return document.fonts.load(w + ' 16px Montserrat'); }))
+    : Promise.resolve();
+  var listo = Promise.race([fuentes, new Promise(function (ok) { setTimeout(ok, 3000); })]).then(render, render);
 
   /* PDF: el nombre del archivo sale del título */
   document.getElementById('pdf').addEventListener('click', function () {
-    var imgs = Array.prototype.slice.call(document.images);
-    imgs.forEach(function (i) { i.loading = 'eager'; });
-    Promise.all(imgs.map(function (i) { return i.complete ? 1 : new Promise(function (ok) { i.onload = i.onerror = ok; }); })).then(function () { window.print(); });
+    listo.then(function () {
+      var imgs = Array.prototype.slice.call(document.images);
+      imgs.forEach(function (i) { i.loading = 'eager'; });
+      return Promise.all(imgs.map(function (i) { return i.complete ? 1 : new Promise(function (ok) { i.addEventListener('load', ok); i.addEventListener('error', ok); }); }));
+    }).then(function () { window.print(); });
   });
   document.getElementById('share').addEventListener('click', function () {
     var link = location.origin + location.pathname + '?id=' + encodeURIComponent(id) + (para ? '&para=' + encodeURIComponent(para) : '');
