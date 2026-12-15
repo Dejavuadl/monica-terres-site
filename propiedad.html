@@ -17,9 +17,10 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://atrio-nine.vercel.app">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
-<link rel="stylesheet" href="assets/pages.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/pages.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-solid-header>
@@ -140,7 +141,9 @@
 </footer>
 <script src="catalogo.js"></script>
 <script src="portadas.js?v=e2d69e45"></script>
-<script src="assets/site.js?v=8"></script>
+<script src="https://atrio-nine.vercel.app/api/publico/ajustes"></script>
+<script src="assets/ajustes.js?v=9"></script>
+<script src="assets/site.js?v=9"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get('id');
@@ -186,7 +189,7 @@
   var keyHTML = keys.length ? '<div class="key-specs" data-reveal>' + keys.map(function (k) { return '<div>' + ic(k[0]) + '<b>' + k[1] + '</b><span>' + k[2] + '</span></div>'; }).join('') + '</div>' : '';
 
   var badges = [];
-  if (p.badge) badges.push('<span class="tag ' + (p.badge === 'Lujo' ? 'tag-dark' : p.badge === 'Exclusiva' ? 'tag-accent' : '') + '">' + E(p.badge) + '</span>');
+  if (p.badge) badges.push('<span class="tag ' + (p.badge === 'Lujo' || /^(Vendida|Apartada)$/.test(p.badge) ? 'tag-dark' : p.badge === 'Exclusiva' ? 'tag-accent' : '') + '">' + E(p.badge) + '</span>');
   badges.push('<span class="tag">' + typeName + '</span>');
   if (p.delivery && p.delivery !== p.badge) badges.push('<span class="tag">' + E(p.delivery) + '</span>');
 
@@ -486,6 +489,6 @@
   }
 })();
 </script>
-<script src="chatbot.js?v=8" defer></script>
+<script src="chatbot.js?v=9" defer></script>
 </body>
 </html>

@@ -90,7 +90,10 @@
   .mosaic img:first-child { grid-row: span 2; }
   .mosaic.two { grid-template-columns: 1fr 1fr; grid-template-rows: 240px; }
   .mosaic.two img:first-child { grid-row: auto; }
-  .gal { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 146px; gap: 8px; }
+  .gal { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 146px; gap: 8px; }
+  .gal img { grid-column: span 2; }
+  .gal img.w2 { grid-column: span 3; }
+  .gal img.w1 { grid-column: span 6; grid-row: span 2; }
   .gal img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 8px; background: var(--g2); }
   .gal-count { font-size: 12px; font-weight: 500; color: var(--g5); letter-spacing: 0; margin-left: 8px; }
   .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
@@ -151,7 +154,7 @@
     .mosaic img:first-child { grid-column: span 2; grid-row: auto; }
     .mosaic img:nth-child(n+4) { display: none; }
     .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
-    .gal img { aspect-ratio: 4 / 3; height: auto; }
+    .gal img, .gal img.w2, .gal img.w1 { aspect-ratio: 4 / 3; height: auto; grid-column: auto; grid-row: auto; }
     .mosaic.two { grid-template-rows: 40vw; } .mosaic.two img:first-child { grid-column: auto; }
     .checks { grid-template-columns: 1fr; }
     .closer { height: auto; aspect-ratio: 16 / 10; }
@@ -184,6 +187,8 @@
 
 <script src="catalogo.js"></script>
 <script src="portadas.js"></script>
+<script src="https://atrio-nine.vercel.app/api/publico/ajustes"></script>
+<script src="assets/ajustes.js?v=9"></script>
 <script src="assets/vendor/qrcode.js"></script>
 <script>
 (function () {
@@ -196,7 +201,7 @@
   var p = C[id];
   var doc = document.getElementById('doc');
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var enc = function (ph) { return String(ph || '').split('/').map(encodeURIComponent).join('/'); };
+  var enc = function (ph) { ph = String(ph || ''); return /^https?:/.test(ph) ? ph : ph.split('/').map(encodeURIComponent).join('/'); };
   var has = function (v) { return v !== null && v !== undefined && v !== '' && v !== '—' && v !== 0; };
   var money = function (n) { return '$' + Math.round(Number(n) || 0).toLocaleString('es-MX'); };
 
@@ -211,7 +216,10 @@
   para = para.replace(/\s+/g, ' ').slice(0, 60);
   var hoy = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   var isDev = p.kind === 'desarrollo';
-  var photos = (p.photos || []).slice();
+  /* fotos: las que eligió Mónica para esta ficha (liga ?f= o guardadas en Atrio); si no, las de la página */
+  var elegidas = !!(qs.get('f') || p.fichaFotos);
+  var photos = window.MTA ? MTA.fichaFotos(id, qs.get('f')) : (p.photos || []).slice();
+  if (!photos.length) photos = (p.photos || []).slice();
   var url = SITE + 'propiedad.html?id=' + encodeURIComponent(id);
   document.getElementById('back').href = 'propiedad.html?id=' + encodeURIComponent(id);
   document.title = 'Ficha técnica · ' + p.title + (para ? ' · ' + para : '');
@@ -238,7 +246,7 @@
   var foot = '<div class="foot"><span><b>Mónica Terrés Bienes Raíces</b> · monicaterresbienesraices.com · WhatsApp 55 4368 7983</span><span class="pg num"></span></div>';
   var head = '<div class="head"><img src="assets/logo-marca-oscuro.png" alt="Mónica Terrés Bienes Raíces"><span>' + E(p.title) + '</span></div>';
   var full = function (ph) { return enc(ph); };
-  var mini = function (ph) { return enc(String(ph).replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.jpg')); };
+  var mini = function (ph) { ph = String(ph); return /^https?:/.test(ph) ? ph.replace('/sitio/fotos/', '/sitio/mini/') : enc(ph.replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.jpg')); };
   var img = function (ph, cls) {
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + mini(ph) + '" onerror="this.onerror=null;this.src=\'' + full(ph) + '\'" alt="" loading="lazy">';
   };
@@ -259,11 +267,13 @@
     '</div></section>';
 
   /* ---- contenido ---- */
-  var MAXF = 34;                       // portada + 3 del mosaico + 30 en galería
+  var MAXF = elegidas ? 40 : 34;      // portada + 3 del mosaico + galería
   var mos = photos.slice(1, 4);
   var gal = photos.slice(4, MAXF);
-  /* la galería siempre en renglones completos de 3; la que sobra se usa como foto de cierre */
-  var sobra = gal.length > 3 ? gal.splice(gal.length - gal.length % 3) : [];
+  /* la galería siempre en renglones completos de 3; la que sobra se usa como foto de cierre.
+     Si Mónica eligió las fotos, salen TODAS: el último renglón incompleto se reparte a lo ancho */
+  var sobra = !elegidas && gal.length > 3 ? gal.splice(gal.length - gal.length % 3) : [];
+  var resto = elegidas ? gal.length % 3 : 0;
   var feats = (p.features || []).filter(Boolean);
   var amen = (p.amenities || []).map(function (a) { return Array.isArray(a) ? a[1] : a; }).filter(Boolean);
   var units = (p.units || []).slice().sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
@@ -364,7 +374,7 @@
     if (mos.length >= 3) place('<div class="mosaic">' + mos.map(function (ph) { return img(ph); }).join('') + '</div>');
     else if (mos.length) place('<div class="mosaic two">' + mos.slice(0, 2).map(function (ph) { return img(ph); }).join('') + '</div>');
     flow('<h2>Características</h2>', '<ul class="checks"></ul>', '.checks', feats.map(function (f) { return '<li>' + E(f) + '</li>'; }));
-    flow('<h2>Galería<span class="gal-count">' + Math.min(photos.length, MAXF) + ' fotos</span></h2>', '<div class="gal"></div>', '.gal', gal.map(function (ph) { return img(ph); }));
+    flow('<h2>Galería<span class="gal-count">' + Math.min(photos.length, MAXF) + ' fotos</span></h2>', '<div class="gal"></div>', '.gal', gal.map(function (ph, i) { return img(ph, i >= gal.length - resto ? (resto === 1 ? 'w1' : 'w2') : ''); }));
     if (units.length) {
       flow('<h2>Unidades <em>disponibles</em></h2>',
         '<div class="units-wrap"><table class="num"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="p">Precio</th></tr></thead><tbody></tbody></table></div>',

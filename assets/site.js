@@ -11,7 +11,7 @@
   /* ---------- utilidades ---------- */
   MT.wa = function (text) { return 'https://wa.me/' + PHONE + (text ? '?text=' + encodeURIComponent(text) : ''); };
   MT.tel = 'tel:+' + PHONE;
-  MT.enc = function (p) { return String(p || '').split('/').map(encodeURIComponent).join('/'); };
+  MT.enc = function (p) { p = String(p || ''); return /^https?:/.test(p) ? p : p.split('/').map(encodeURIComponent).join('/'); };
   MT.money = function (n) { return '$' + Math.round(Number(n) || 0).toLocaleString('es-MX'); };
   MT.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   MT.has = function (v) { return v !== null && v !== undefined && v !== '' && v !== '—' && v !== 0; };
@@ -134,7 +134,7 @@
     return MT.esc(f);
   };
   /* miniatura ligera para tarjetas (fotos/mini/…webp); si falta, onerror regresa a la original */
-  MT.thumb = function (ph) { return MT.enc(String(ph).replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.webp')); };
+  MT.thumb = function (ph) { ph = String(ph); return /^https?:/.test(ph) ? ph.replace('/sitio/fotos/', '/sitio/mini/') : MT.enc(ph.replace('fotos/catalogo/', 'fotos/mini/').replace(/\.jpe?g$/i, '.webp')); };
   MT.thumbImg = function (ph, alt, extra) {
     return '<img class="fade" onload="this.classList.add(\'in\')" src="' + MT.thumb(ph) + '" alt="' + MT.esc(alt || '') + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + MT.enc(ph) + '\'"' + (extra || '') + '>';
   };
@@ -142,7 +142,7 @@
     var on = MT.isFav(p.id);
     var photos = p.photos || [];
     var badges = [];
-    if (p.badge) badges.push('<span class="tag ' + (p.badge === 'Lujo' ? 'tag-dark' : p.badge === 'Exclusiva' ? 'tag-accent' : '') + '">' + MT.esc(p.badge) + '</span>');
+    if (p.badge) badges.push('<span class="tag ' + (p.badge === 'Lujo' || /^(Vendida|Apartada)$/.test(p.badge) ? 'tag-dark' : p.badge === 'Exclusiva' ? 'tag-accent' : '') + '">' + MT.esc(p.badge) + '</span>');
     return '<article class="pcard" data-reveal style="--i:' + ((i || 0) % 3) + '">' +
       '<div class="pcard-media">' +
         (photos[0] ? MT.thumbImg(photos[0], p.title, photos[1] ? ' data-alt="' + MT.thumb(photos[1]) + '" data-alt-full="' + MT.enc(photos[1]) + '"' : '') : '') +
