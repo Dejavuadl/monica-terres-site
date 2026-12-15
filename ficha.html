@@ -38,7 +38,7 @@
 
   .doc { display: grid; justify-items: center; gap: 28px; padding: 32px 16px 80px; }
   .sheet { position: relative; width: 100%; max-width: 816px; min-height: 1056px; background: #fff; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); border-radius: 6px; display: flex; flex-direction: column; animation: up .6s var(--ease) both; }
-  .sheet:nth-child(2) { animation-delay: .08s; } .sheet:nth-child(3) { animation-delay: .16s; } .sheet:nth-child(4) { animation-delay: .24s; }
+  .sheet:nth-child(2) { animation-delay: .08s; } .sheet:nth-child(3) { animation-delay: .16s; } .sheet:nth-child(n+4) { animation-delay: .24s; }
   @keyframes up { from { opacity: 0; transform: translateY(14px); } }
   @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 
@@ -84,6 +84,11 @@
   .mosaic img:first-child { grid-row: span 2; }
   .mosaic.two { grid-template-columns: 1fr 1fr; grid-template-rows: 240px; }
   .mosaic.two img:first-child { grid-row: auto; }
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 830px; }
+  .gal.titled { height: 772px; }
+  .gal img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; background: var(--g2); }
+  .gal img.big { grid-column: span 2; }
+  .gal-count { font-size: 12px; font-weight: 500; color: var(--g5); letter-spacing: 0; margin-left: 8px; }
   .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
   .checks li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--g6); }
   .checks li::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 99px; background: var(--g7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5 10 16.5 18 8'/%3E%3C/svg%3E") center / 11px no-repeat; }
@@ -137,6 +142,8 @@
     .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 46vw 28vw; }
     .mosaic img:first-child { grid-column: span 2; grid-row: auto; }
     .mosaic img:nth-child(n+4) { display: none; }
+    .gal, .gal.titled { height: auto; grid-template-rows: none !important; }
+    .gal img { aspect-ratio: 4 / 3; height: auto; } .gal img.big { aspect-ratio: 16 / 10; }
     .mosaic.two { grid-template-rows: 40vw; } .mosaic.two img:first-child { grid-column: auto; }
     .checks { grid-template-columns: 1fr; }
     .calc { grid-template-columns: 1fr; } .calc div + div { box-shadow: 0 -1px 0 var(--g2); }
@@ -219,8 +226,9 @@
   specs = specs.slice(0, 5);
 
   var pricePlain = String(p.priceFormatted || money(p.price)).replace(/^Desde\s*/i, '');
+  var TOTAL = 3;
   var foot = function (n) {
-    return '<div class="foot"><span><b>Mónica Terrés Bienes Raíces</b> · monicaterresbienesraices.com · WhatsApp 55 4368 7983</span><span>' + n + ' / 3</span></div>';
+    return '<div class="foot"><span><b>Mónica Terrés Bienes Raíces</b> · monicaterresbienesraices.com · WhatsApp 55 4368 7983</span><span>' + n + ' / __TOTAL__</span></div>';
   };
   var head = '<div class="head"><img src="assets/logo-marca-oscuro.png" alt="Mónica Terrés Bienes Raíces"><span>' + E(p.title) + '</span></div>';
 
@@ -277,13 +285,33 @@
     '<a href="' + url + '">' + I.web + ' monicaterresbienesraices.com</a></div></div>' +
     '<div class="qr"><div class="code" id="qr"></div><small>Escanea para ver<br>todas las fotos</small></div></div>';
 
-  var big = units.length > 8;
-  var page3 = '<section class="sheet' + (big ? ' grow' : '') + '"><div class="inner">' + head +
+  var page3 = '<section class="sheet"><div class="inner">' + head +
     (amen.length ? '<h2>Amenidades</h2><div class="amen">' + amen.map(function (a) { return '<span>' + E(a) + '</span>'; }).join('') + '</div>' : '') +
-    unitsHTML + calc + contact +
-    '</div>' + foot('3') + '</section>';
+    calc + contact +
+    '</div>' + foot('__TOTAL__') + '</section>';
 
-  doc.innerHTML = cover + page2 + page3;
+  /* ---- galería: hasta 18 fotos en total, como las fichas de NocNok ---- */
+  var gal = photos.slice(4, 18), galSheets = [];
+  if (gal.length) {
+    var nS = Math.ceil(gal.length / 7), per = Math.ceil(gal.length / nS);
+    for (var k = 0; k < gal.length; k += per) galSheets.push(gal.slice(k, k + per));
+  }
+  var unitsSheet = unitsHTML ? '<section class="sheet' + (units.length > 18 ? ' grow' : '') + '"><div class="inner">' + head + unitsHTML.replace('<div class="block">', '<div>') + '</div>' + foot(3 + galSheets.length) + '</section>' : '';
+  TOTAL = 3 + galSheets.length + (unitsSheet ? 1 : 0);
+  var galHTML = galSheets.map(function (set, si) {
+    var rows = [], i = 0;
+    if (set.length % 2 === 1) { rows.push([set[0]]); i = 1; }
+    for (; i < set.length; i += 2) rows.push(set.slice(i, i + 2));
+    var tpl = rows.map(function (r) { return r.length === 1 ? 'minmax(0, 1.5fr)' : 'minmax(0, 1fr)'; }).join(' ');
+    var desde = 5 + galSheets.slice(0, si).reduce(function (a, b) { return a + b.length; }, 0);
+    return '<section class="sheet"><div class="inner">' + head +
+      (si === 0 ? '<h2>Galería<span class="gal-count">' + Math.min(photos.length, 18) + ' fotos</span></h2>' : '') +
+      '<div class="gal' + (si === 0 ? ' titled' : '') + '" style="grid-template-rows:' + tpl + '">' +
+      rows.map(function (r) { return r.map(function (ph) { return '<img' + (r.length === 1 ? ' class="big"' : '') + ' src="' + enc(ph) + '" alt="" loading="lazy">'; }).join(''); }).join('') +
+      '</div></div>' + foot(3 + si) + '</section>';
+  }).join('');
+
+  doc.innerHTML = (cover + page2 + galHTML + unitsSheet + page3).replace(/__TOTAL__/g, TOTAL);
   /* si una hoja no cabe en carta, al imprimir se deja crecer en vez de cortar texto */
   function medir() {
     if (window.innerWidth < 800) return;
