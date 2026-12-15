@@ -188,13 +188,14 @@
 <script src="catalogo.js"></script>
 <script src="portadas.js"></script>
 <script src="https://atrio-nine.vercel.app/api/publico/ajustes"></script>
-<script src="assets/ajustes.js?v=10"></script>
+<script src="assets/ajustes.js?v=11"></script>
 <script src="assets/vendor/qrcode.js"></script>
 <script>
 (function () {
   'use strict';
   var SITE = 'https://monicaterresbienesraices.com/';
   var PHONE = '525543687983';
+  var ATRIO = '525554979147'; /* WhatsApp de ventas conectado a Atrio */
   var qs = new URLSearchParams(location.search);
   var id = qs.get('id');
   if (qs.get('c') && window.MTA && MTA.idDe(qs.get('c'))) id = MTA.idDe(qs.get('c'));
@@ -289,10 +290,10 @@
     '<div><small>Mensualidad aprox.</small><b>' + money(pago) + '</b><span>tasa de referencia 10.5 % anual</span></div>' +
     '</div><p class="note">Estimado ilustrativo; cada banco define tasa, plazo y requisitos. Precio y disponibilidad sujetos a cambio sin previo aviso.</p></div>' : '';
 
-  var waTxt = 'Hola Mónica, soy ' + (para || '') + '. Vi la ficha técnica de ' + p.title + ' (' + p.priceFormatted + ') y me gustaría agendar una visita.';
+  var waTxt = 'Hola, soy ' + (para || '') + '. Vi la ficha técnica de ' + p.title + ' (' + p.priceFormatted + ') y me gustaría agendar una visita. ' + SITE + 'propiedad.html?id=' + id;
   var contact = '<div class="contact"><div><h3>Conócela en persona. <em>Mónica te acompaña.</em></h3>' +
     '<p>Agenda tu visita, resuelve dudas de crédito o pide más fotos. Te acompañamos hasta la firma, sin costo para ti como comprador.</p>' +
-    '<div class="ways"><a href="https://wa.me/' + PHONE + '?text=' + encodeURIComponent(waTxt) + '" target="_blank" rel="noopener">' + I.wa + ' WhatsApp 55 4368 7983</a>' +
+    '<div class="ways"><a href="https://wa.me/' + ATRIO + '?text=' + encodeURIComponent(waTxt) + '" target="_blank" rel="noopener">' + I.wa + ' WhatsApp 55 5497 9147</a>' +
     '<a href="mailto:monicaterresbr@gmail.com">' + I.mail + ' monicaterresbr@gmail.com</a>' +
     '<a href="' + url + '">' + I.web + ' monicaterresbienesraices.com</a></div></div>' +
     '<div class="qr"><div class="code" id="qr"></div><small>Escanea para ver<br>todas las fotos</small></div></div>';

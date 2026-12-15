@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://atrio-nine.vercel.app">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=10">
-<link rel="stylesheet" href="assets/pages.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/pages.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-solid-header>
@@ -142,8 +142,8 @@
 <script src="catalogo.js"></script>
 <script src="portadas.js?v=e2d69e45"></script>
 <script src="https://atrio-nine.vercel.app/api/publico/ajustes"></script>
-<script src="assets/ajustes.js?v=10"></script>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/ajustes.js?v=11"></script>
+<script src="assets/site.js?v=11"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get('id');
@@ -164,7 +164,10 @@
   document.title = title + ' · Mónica Terrés Bienes Raíces';
   var photos = p.photos || [];
   var isDev = p.kind === 'desarrollo';
-  var waBase = 'Hola Mónica, me interesa ' + (isDev ? 'el desarrollo ' : 'la propiedad ') + '"' + title + '" (' + p.priceFormatted + ')' + (MT.has(p.code) ? ' [' + p.code + ']' : '') + '.';
+  var liga = 'https://monicaterresbienesraices.com/propiedad.html?id=' + encodeURIComponent(p.id);
+  var waBase = 'Hola, me interesa ' + (isDev ? 'el desarrollo ' : 'la propiedad ') + '"' + title + '" (' + p.priceFormatted + ')' + (MT.has(p.code) ? ' [' + p.code + ']' : '') + '.';
+  /* mensaje para preguntar por el inmueble: entra al WhatsApp de Atrio con la liga para saber cuál es */
+  var waPregunta = waBase + ' ¿Me pueden dar más información? ' + liga;
   var typeName = { depto: 'Departamento', casa: 'Casa', terreno: 'Terreno', comercial: 'Oficina' }[p.type] || 'Inmueble';
 
   /* galería */
@@ -208,7 +211,7 @@
   function unitsRows(list) {
     return list.map(function (u) {
       return '<tr>' + COLS.map(function (c) { return cell(u, c[0]); }).join('') +
-        '<td class="u-ask"><a class="ask" data-u="' + E(u.depto) + '" data-up="' + E(MT.money(u.price)) + '" target="_blank" rel="noopener" href="' + MT.wa('Hola Mónica, me interesa la unidad ' + u.depto + ' de ' + title + ' (' + MT.money(u.price) + '). ¿Sigue disponible?') + '">Preguntar ' + ic('arrow') + '</a></td></tr>';
+        '<td class="u-ask"><a class="ask" data-u="' + E(u.depto) + '" data-up="' + E(MT.money(u.price)) + '" target="_blank" rel="noopener" href="' + MT.waAtrio('Hola Mónica, me interesa la unidad ' + u.depto + ' de ' + title + ' (' + MT.money(u.price) + '). ¿Sigue disponible?') + '">Preguntar ' + ic('arrow') + '</a></td></tr>';
     }).join('');
   }
   var unitsHTML = units.length ? '<section class="p-sec" data-reveal><h2>Unidades disponibles</h2>' +
@@ -237,7 +240,7 @@
       '</div>' +
       '<div class="calc-out"><div><small>Mensualidad estimada</small><b id="cPago">—</b></div>' +
         '<div style="display:grid;gap:8px"><div class="row"><span>Precio' + (isDev ? ' desde' : '') + '</span><span>' + MT.money(p.price) + '</span></div><div class="row"><span>Enganche</span><span id="cEngMx"></span></div><div class="row"><span>Crédito</span><span id="cCred"></span></div></div>' +
-        '<a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="' + MT.wa(waBase + ' Me gustaría orientación sobre crédito hipotecario.') + '">Asesoría de crédito</a></div>' +
+        '<a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="' + MT.waAtrio(waBase + ' Me gustaría orientación sobre crédito hipotecario.') + '">Asesoría de crédito</a></div>' +
       '<p class="calc-note">Cálculo ilustrativo con pagos fijos. No incluye seguros, comisiones, avalúo ni gastos notariales. La tasa real depende del banco y de tu perfil.</p>' +
     '</div></section>' : '';
 
@@ -270,9 +273,10 @@
             '<div class="cc-meta">' + (MT.has(p.code) ? 'Código ' + E(p.code) + ' · ' : '') + E(p.delivery || 'Disponible') + '</div></div>' +
           '<div class="cc-body">' +
             '<div class="agent"><span class="av"><img src="assets/logo-casa-blanco.png" alt=""></span><div><b>Mónica Terrés</b><span>Asesora inmobiliaria · responde hoy</span></div></div>' +
+            '<a class="btn btn-block cc-wa" id="ccWa" target="_blank" rel="noopener" href="' + MT.waAtrio(waPregunta) + '">' + MT.waIcon + ' Preguntar por WhatsApp</a>' +
+            '<div class="cc-o"><span>o agenda una visita</span></div>' +
             '<div id="visitBox">' +
             '<form class="cc-form" id="visitForm" novalidate>' +
-              '<span class="cc-label">Agenda una visita</span>' +
               '<input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
               '<div class="field"><input class="input" id="vNombre" data-fill="nombre" required placeholder="Tu nombre" autocomplete="name" aria-label="Tu nombre"><span class="err">Escribe tu nombre.</span></div>' +
               '<div class="field"><div class="tel-field"><input class="input" id="vTel" data-fill="telefono" type="tel" inputmode="tel" required placeholder="Tu WhatsApp" autocomplete="tel-national" aria-label="Tu WhatsApp"></div><span class="err">Escribe tu WhatsApp a 10 dígitos.</span></div>' +
@@ -283,7 +287,7 @@
             '</form>' +
             '</div>' +
             '<button class="cc-ficha" type="button" data-ficha>' + ic('doc') + '<span><b>Ficha técnica personalizada</b><small>Con fotos, precios y crédito estimado, lista para descargar en PDF</small></span>' + ic('arrow') + '</button>' +
-            '<div class="cc-alt"><a target="_blank" rel="noopener" href="' + MT.wa(waBase + ' ¿Podría darme más información?') + '">' + MT.waIcon + ' WhatsApp</a><a href="' + MT.tel + '">' + ic('phone') + ' Llamar</a></div>' +
+            '<div class="cc-alt"><a href="' + MT.tel + '">' + ic('phone') + ' Llamar</a></div>' +
           '</div>' +
         '</div>' +
         '<p class="side-note">Sin costo para ti como comprador. Te acompañamos hasta la firma.</p>' +
@@ -294,7 +298,7 @@
   var bar = document.createElement('div');
   bar.className = 'mobile-bar';
   bar.innerHTML = '<div class="mb-price"><b>' + MT.money(p.price) + '</b><span>' + (isDev ? 'Precio desde' : typeName + ' · ' + E(p.zone || '')) + '</span></div>' +
-    '<a class="btn btn-ghost" href="' + MT.tel + '" aria-label="Llamar">' + ic('phone') + '</a>' +
+    '<a class="btn btn-ghost mb-wa" target="_blank" rel="noopener" href="' + MT.waAtrio(waPregunta) + '" aria-label="Preguntar por WhatsApp">' + MT.waIcon + '</a>' +
     '<button class="btn" type="button" id="mbInteres">Me interesa</button>';
   document.body.appendChild(bar);
   document.body.classList.add('has-mobile-bar');
@@ -420,7 +424,7 @@
     return true;
   }
   document.getElementById('mbInteres').addEventListener('click', function () {
-    if (!pedir(null, 'Te ayudo con <strong>' + E(title) + '</strong>. Déjame tu nombre y tu WhatsApp y te escribimos en unos minutos.')) location.href = MT.wa(waBase);
+    if (!pedir(null, 'Te ayudo con <strong>' + E(title) + '</strong>. Déjame tu nombre y tu WhatsApp y te escribimos en unos minutos.')) location.href = MT.waAtrio(waBase);
   });
   app.addEventListener('click', function (e) {
     var a = e.target.closest('.ask[data-u]'); if (!a) return;
@@ -489,6 +493,6 @@
   }
 })();
 </script>
-<script src="chatbot.js?v=10" defer></script>
+<script src="chatbot.js?v=11" defer></script>
 </body>
 </html>

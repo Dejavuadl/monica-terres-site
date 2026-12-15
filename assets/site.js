@@ -3,6 +3,8 @@
   'use strict';
 
   var PHONE = '525543687983';
+  /* WhatsApp de ventas conectado a Atrio (+52 1 55 5497 9147): lo de cada inmueble entra ahí */
+  var ATRIO = '525554979147';
   var MT = window.MT = {};
   document.documentElement.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,6 +13,7 @@
   /* ---------- utilidades ---------- */
   MT.wa = function (text) { return 'https://wa.me/' + PHONE + (text ? '?text=' + encodeURIComponent(text) : ''); };
   MT.tel = 'tel:+' + PHONE;
+  MT.waAtrio = function (text) { return 'https://wa.me/' + ATRIO + (text ? '?text=' + encodeURIComponent(text) : ''); };
   MT.enc = function (p) { p = String(p || ''); return /^https?:/.test(p) ? p : p.split('/').map(encodeURIComponent).join('/'); };
   MT.money = function (n) { return '$' + Math.round(Number(n) || 0).toLocaleString('es-MX'); };
   MT.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };

@@ -317,7 +317,13 @@ input.fsel { background-image: none; cursor: text; padding-right: 0; }
 .cc-label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .cc-form .field { margin: 0; }
 .cc-form .legal-mini { text-align: center; margin-top: 2px; }
-.cc-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cc-alt { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+/* Preguntar por WhatsApp (entra al número de Atrio) */
+.cc-wa { gap: 10px; }
+.cc-wa svg { width: 19px; height: 19px; color: #1FAF54; flex: none; }
+.cc-o { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cc-o::before, .cc-o::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+.mb-wa svg { width: 21px; height: 21px; color: #25D366; }
 .cc-alt a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: transform .16s var(--ease-out), box-shadow .2s ease; }
 .cc-alt a:active { transform: scale(.97); }
 .cc-alt svg { width: 17px; height: 17px; }
