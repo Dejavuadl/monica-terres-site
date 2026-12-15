@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7">
-<link rel="stylesheet" href="assets/pages.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/pages.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -72,8 +72,9 @@
     <label class="fb-search">
       <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar</span>
       <i data-icon="search"></i>
-      <input class="input" id="q" type="search" placeholder="Busca por colonia, desarrollo o característica">
+      <input class="input" id="q" type="search" placeholder="Busca colonia o desarrollo">
     </label>
+    <div class="fb-scroll">
     <select class="select" id="zona" aria-label="Zona"><option value="">Todas las zonas</option></select>
     <select class="select" id="tipo" aria-label="Tipo de inmueble">
       <option value="">Cualquier tipo</option>
@@ -90,6 +91,7 @@
       <option value="15000000-">Más de $15 M</option>
     </select>
     <button class="fb-more" id="moreBtn" type="button" aria-expanded="false" aria-controls="morePanel"><i data-icon="filter"></i> Filtros <span class="dot" id="moreDot"></span></button>
+    </div>
   </div>
   <div class="fb-panel" id="morePanel">
     <div>
@@ -201,7 +203,7 @@
 </footer>
 <script src="catalogo.js"></script>
 <script src="portadas.js?v=e2d69e45"></script>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
 <script>
 (function () {
   var ALL = MT.catalog();
@@ -341,6 +343,6 @@
   render();
 })();
 </script>
-<script src="chatbot.js?v=7" defer></script>
+<script src="chatbot.js?v=8" defer></script>
 </body>
 </html>

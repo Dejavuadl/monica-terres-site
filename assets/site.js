@@ -428,8 +428,33 @@
     if (f) f.classList.remove('invalid');
   });
 
+  /* ---------- carriles deslizables en celular: puntitos que siguen al dedo ---------- */
+  MT.railDots = function () {
+    document.querySelectorAll('.m-rail').forEach(function (r) {
+      if (r._dots) return;
+      var d = document.createElement('div');
+      d.className = 'm-dots'; d.setAttribute('aria-hidden', 'true');
+      r.parentNode.insertBefore(d, r.nextSibling); r._dots = d;
+      var raf = 0;
+      var paint = function () {
+        raf = 0;
+        var n = r.children.length;
+        if (d.children.length !== n) d.innerHTML = new Array(n + 1).join('<i></i>');
+        d.hidden = n < 2;
+        var first = r.children[0];
+        var step = first ? first.getBoundingClientRect().width + 12 : 1;
+        var i = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 ? n - 1 : Math.round(r.scrollLeft / step);
+        Array.prototype.forEach.call(d.children, function (x, k) { x.classList.toggle('on', k === i); });
+      };
+      r.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+      if (window.MutationObserver) new MutationObserver(paint).observe(r, { childList: true });
+      paint();
+    });
+  };
+
   /* ---------- arranque ---------- */
   function init() {
+    MT.railDots();
     hydrateIcons();
     initHeader();
     updateFavBadge(false);
