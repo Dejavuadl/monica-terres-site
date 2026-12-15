@@ -458,9 +458,10 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 760px) {
   .site-header { inset: 10px 0 auto 0; }
   .site-header .wrap { padding-inline: 10px; }
-  .site-header .bar { height: 60px; padding: 0 7px 0 14px; }
-  .brand img { height: 38px; }
-  .fav-link, .menu-btn { width: 44px; height: 44px; }
+  .site-header .bar { height: 54px; padding: 0 6px 0 12px; gap: 12px; }
+  .brand img { height: 34px; }
+  .header-actions { gap: 6px; }
+  .fav-link, .menu-btn { width: 42px; height: 42px; }
   .hero { padding-top: 80px; }
   .hero .wrap { padding-inline: 10px; }
   .hero-card { border-radius: var(--r-lg); min-height: 0; }

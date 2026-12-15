@@ -496,12 +496,27 @@ body.lb-lock { overflow: hidden; }
   .hero-foot { bottom: 88px; justify-content: space-between; }
   .slide-cap small { display: none; }
   .slide-bars button { width: 22px; }
-  .finder { width: calc(100% - 24px); margin-top: -64px; padding: 8px; border-radius: 22px; }
-  .finder-panel { grid-template-columns: 1fr; padding: 4px; border-radius: 16px; }
-  .ffield { padding: 10px 14px; }
-  .ffield + .ffield::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; }
-  .finder-panel .ffield:nth-child(3)::before { display: block; }
-  .finder-go { margin-top: 4px; }
+  /* Celular: la portada deja asomar el buscador y el buscador es un solo bloque compacto:
+     zona a todo lo ancho, tipo y presupuesto lado a lado, y el botón abajo. */
+  .hero-full { height: clamp(540px, 84svh, 760px); }
+  .hero-copy { bottom: 118px; }
+  .hero-copy .display { margin: 0 0 12px; font-size: clamp(38px, 10.6vw, 52px); }
+  .hero-copy .lead { font-size: 14.5px; line-height: 1.55; max-width: 34ch; }
+  .hero-foot { bottom: 76px; }
+  .finder { width: calc(100% - 20px); margin-top: -52px; padding: 6px; border-radius: 22px; }
+  .finder-tabs { margin: 2px 2px 6px; }
+  .finder-tabs button { height: 32px; padding: 0 14px; font-size: 12.5px; }
+  .finder-panel { grid-template-columns: 1fr 1fr; padding: 0; border-radius: 16px; background: transparent; box-shadow: none; }
+  .ffield { padding: 9px 12px 8px; }
+  .ffield label { font-size: 10.5px; gap: 6px; }
+  .ffield label .ic { width: 13px; height: 13px; }
+  .fsel { height: 28px; padding: 0 18px 0 0; font-size: 14.5px; background-position: right 0 center; }
+  .ffield .no-cel { display: none; }
+  .finder-panel .ffield:first-child { grid-column: 1 / -1; }
+  .finder-panel .ffield:first-child::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 1px; background: var(--line-strong); }
+  .ffield + .ffield::before { display: none; }
+  .finder-panel .ffield:nth-child(3)::before { display: block; left: 0; right: auto; top: 12px; bottom: 10px; width: 1px; height: auto; }
+  .finder-go { grid-column: 1 / -1; height: 50px; margin-top: 4px; border-radius: 16px; font-size: 14.5px; }
   .sell-band { border-radius: var(--r-lg); }
   .sell-media { margin: 8px; border-radius: calc(var(--r-lg) - 6px); }
   .dev-rows li { font-size: 14px; }
