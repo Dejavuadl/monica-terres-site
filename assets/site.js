@@ -244,7 +244,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); MT._io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
   }
 
   /* contadores */
@@ -254,7 +254,7 @@
     var run = function (el) {
       var to = parseFloat(el.getAttribute('data-count')) || 0, pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
       if (reduce) { el.textContent = pre + to + suf; return; }
-      var t0 = performance.now(), dur = 1400;
+      var t0 = performance.now(), dur = 900;
       (function tick(t) {
         var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
         el.textContent = pre + Math.round(to * e) + suf;

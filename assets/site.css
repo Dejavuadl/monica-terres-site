@@ -251,7 +251,7 @@ body.menu-open { overflow: hidden; }
   color: #fff; background: var(--card);
 }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; animation: heroZoom 1.6s var(--ease-out) both; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; animation: heroZoom 1.1s var(--ease-out) both; }
 @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
 .hero-card::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
@@ -270,12 +270,12 @@ body.menu-open { overflow: hidden; }
 .page-top .lead { margin-top: 16px; }
 
 /* ---------- Entradas (rápidas y ligeras) ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--i, 0) * 50ms); }
+.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity .32s var(--ease-out), transform .38s var(--ease-out); transition-delay: calc(var(--i, 0) * 35ms); }
 .js [data-reveal].in { opacity: 1; transform: none; }
 .js [data-reveal="img"] { transform: scale(.985); }
 .js [data-reveal="img"].in { transform: none; }
 .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.split .w > span { display: inline-block; transform: translateY(100%); transition: transform .7s var(--ease-out); transition-delay: calc(var(--d, 0) * 35ms); }
+.split .w > span { display: inline-block; transform: translateY(100%); transition: transform .45s var(--ease-out); transition-delay: calc(min(var(--d, 0), 8) * 18ms); }
 .split.in .w > span { transform: none; }
 .ink-words .iw { opacity: .2; transition: opacity .35s ease; }
 .ink-words .iw.on { opacity: 1; }
@@ -506,13 +506,13 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .sent, .sent-ic { animation: none; } .sent-ic svg { animation: none; stroke-dashoffset: 0; } }
 
 /* ---------- sensación: fotos que aparecen suaves y paso entre páginas sin parpadeo ---------- */
-.js img.fade { opacity: 0; transition: opacity .45s ease, transform .7s var(--ease-out); }
+.js img.fade { opacity: 0; transition: opacity .22s ease, transform .5s var(--ease-out); }
 .js img.fade.in { opacity: 1; }
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: mtVtOut .18s ease both; }
-::view-transition-new(root) { animation: mtVtIn .32s cubic-bezier(.23,1,.32,1) both; }
+::view-transition-old(root) { animation: mtVtOut .1s ease both; }
+::view-transition-new(root) { animation: mtVtIn .2s cubic-bezier(.23,1,.32,1) both; }
 @keyframes mtVtOut { to { opacity: 0; } }
-@keyframes mtVtIn { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mtVtIn { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } .js img.fade { transition: none; } }
 
 [hidden] { display: none !important; }
