@@ -237,8 +237,14 @@
     root.querySelectorAll('.split').forEach(splitWords);
     var els = root.querySelectorAll('[data-reveal]:not(.in), .split:not(.in)');
     if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (el) { el.classList.add('in'); }); return; }
-    els.forEach(function (el) { MT._io.observe(el); });
+    /* solo se anima lo que se ve al abrir la página; lo de más abajo ya está ahí cuando llegas */
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      if (MT._abajo || el.getBoundingClientRect().top > vh) { el.classList.add('ya', 'in'); return; }
+      MT._io.observe(el);
+    });
   };
+  window.addEventListener('scroll', function () { MT._abajo = true; }, { passive: true, once: true });
   if ('IntersectionObserver' in window) {
     MT._io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
