@@ -392,7 +392,7 @@ body.menu-open { overflow: hidden; }
 /* ---------- Bloques varios ---------- */
 .marquee { overflow: hidden; padding-block: 26px; border-block: 1px solid var(--line); }
 .marquee-track { display: flex; width: max-content; gap: 44px; animation: marquee 48s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track, .marquee.quieto .marquee-track { animation-play-state: paused; }
 .marquee a { font-size: clamp(20px, 2.2vw, 30px); font-weight: 300; letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: center; gap: 44px; color: var(--ink-2); transition: color .2s ease; }
 .marquee a::after { content: ''; width: 6px; height: 6px; border-radius: 99px; background: var(--soft); }
 @media (hover: hover) and (pointer: fine) { .marquee a:hover { color: #fff; } }
@@ -564,4 +564,9 @@ a, button, [role=button], label { -webkit-tap-highlight-color: transparent; }
   :root { --gutter: 16px; }
   .btn { padding: 0 20px; }
   .display { letter-spacing: -.035em; }
+}
+
+/* Celular: encabezado sin desenfoque (mismo color, casi opaco); en iPhone el desenfoque se recalcula en cada cuadro al deslizar */
+@media (hover: none) {
+  .site-header .bar { background: rgb(31, 29, 30); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

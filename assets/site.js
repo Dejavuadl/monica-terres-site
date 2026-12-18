@@ -244,7 +244,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); MT._io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px 18% 0px', threshold: 0 });
   }
 
   /* contadores */
@@ -465,6 +465,10 @@
     MT.observe();
     initCounters();
     initInkWords();
+    /* la cinta de colonias se detiene cuando no está en pantalla */
+    if ('IntersectionObserver' in window) document.querySelectorAll('.marquee').forEach(function (m) {
+      new IntersectionObserver(function (en) { m.classList.toggle('quieto', !en[0].isIntersecting); }).observe(m);
+    });
     var y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
     document.querySelectorAll('[data-wa-text]').forEach(function (a) { a.href = MT.wa(a.getAttribute('data-wa-text')); a.target = '_blank'; a.rel = 'noopener'; });
     window.addEventListener('storage', function (e) { if (e.key === FKEY) updateFavBadge(false); });

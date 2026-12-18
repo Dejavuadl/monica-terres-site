@@ -43,6 +43,7 @@
 .slide-bars button.done i { transform: scaleX(1); }
 .slide-bars button.on i { animation: bar var(--dur, 6s) linear forwards; }
 .slide-bars.paused button.on i { animation-play-state: paused; }
+.quieto .slide img { animation-play-state: paused; }
 @keyframes bar { to { transform: scaleX(1); } }
 
 .finder {
@@ -711,4 +712,11 @@ body.lb-lock { overflow: hidden; }
   .fb-panel.open { box-shadow: 0 24px 40px -20px rgba(0,0,0,.7); }
   .fb-panel .fb-group { justify-self: stretch !important; }
   .fb-panel #orden { width: 100%; min-width: 0 !important; }
+}
+
+/* Celular: sin desenfoque detrás de las barras fijas; en iPhone se recalcula en cada cuadro al deslizar sobre fotos */
+@media (hover: none) {
+  .filterbar { background: rgb(31, 29, 30); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mobile-bar { background: rgb(31, 29, 30); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .gal-n, .about-img .logo-chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
